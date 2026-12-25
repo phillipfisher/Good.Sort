@@ -246,14 +246,16 @@ def start(name, version):
     sim("install", UDID, str(APP))
     SERVER = subprocess.Popen([os.environ["APPIUM_BIN"], "--address", "127.0.0.1", "--port", "4723"],
                               stdout=(OUT / "appium.log").open("w"), stderr=subprocess.STDOUT)
-    for _ in range(60):
+    # Usually seconds, but a new simulator can keep the runner busy for minutes.
+    deadline = time.monotonic() + 300
+    while True:
         try:
-            request("GET", "/status")
+            request("GET", "/status", timeout=30)
             break
         except OSError:
+            if SERVER.poll() is not None or time.monotonic() > deadline:
+                raise RuntimeError("Appium did not start") from None
             time.sleep(1)
-    else:
-        raise RuntimeError("Appium did not start")
     # Without a window and without touching the booted simulator. The first session also builds WebDriverAgent.
     capabilities = {"platformName": "iOS", "appium:automationName": "XCUITest", "appium:udid": UDID, "appium:bundleId": BUNDLE,
                     "appium:noReset": True, "appium:platformVersion": version, "appium:deviceName": name, "appium:isHeadless": True,
