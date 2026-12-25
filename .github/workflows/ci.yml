@@ -77,4 +77,6 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           workloads: maui-ios maui-android
-      - run: dotnet build src/Good.Sort.App -c Debug -f net11.0-ios -p:RuntimeIdentifier=iossimulator-arm64
+      # Release, because only that build once changed the bundled pictures.
+      - run: dotnet build src/Good.Sort.App -c Release -f net11.0-ios -p:RuntimeIdentifier=iossimulator-arm64
+      - run: python3 .github/scripts/good-games/release.py verify-app src/Good.Sort.App/bin/Release/net11.0-ios/iossimulator-arm64/Good.Sort.App.app

@@ -219,6 +219,16 @@ class ReleaseTests(unittest.TestCase):
                     release.delivery()
 
 
+class ContentTests(unittest.TestCase):
+    def test_changed_or_missing_content_stops_a_release(self):
+        staged = {"GoodSortContent/a.goodsort": b"a", "GoodSortContent/sprites/b.png": b"b"}
+        with patch.object(release, "staged_content", return_value=staged), redirect_stdout(io.StringIO()):
+            release.check_content(staged.__getitem__)
+            for packaged in ({**staged, "GoodSortContent/sprites/b.png": b"optimized"}, {"GoodSortContent/a.goodsort": b"a"}):
+                with self.assertRaisesRegex(ValueError, "sprites/b.png"):
+                    release.check_content(packaged.__getitem__)
+
+
 class WorkflowTests(unittest.TestCase):
     def test_callers_pin_one_reviewed_commit_and_only_start_by_hand(self):
         pins = set()

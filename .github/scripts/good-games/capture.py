@@ -25,9 +25,9 @@ DEVICE = os.environ["CAPTURE_DEVICE"]
 BUNDLE = os.environ["APP_BUNDLE_ID"]
 APP = ROOT / "src/Good.Sort.App/bin/Release/net11.0-ios/iossimulator-arm64/Good.Sort.App.app"
 URL = "http://127.0.0.1:4723"
-# The device classes the App Store asks for, newest first, with their real portrait sizes.
-CLASSES = {"iphone": (("Pro Max",), {(1320, 2868), (1290, 2796), (1260, 2736)}),
-           "ipad-13": (("iPad Pro 13-inch", "iPad Air 13-inch"), {(2064, 2752), (2048, 2732)})}
+# The 6.9-inch and 13-inch classes the App Store asks for, in order of preference, with their real portrait sizes.
+CLASSES = {"iphone": (("iPhone 17 Pro Max", "iPhone 16 Pro Max"), {(1320, 2868)}),
+           "ipad-13": (("iPad Air 13-inch (M4)", "iPad Pro 13-inch (M5)", "iPad Pro 13-inch (M4)"), {(2064, 2752), (2048, 2732)})}
 SESSION = UDID = SERVER = None
 shots = []
 
@@ -141,20 +141,37 @@ def expect_status(text):
     raise RuntimeError(f"The board does not say '{text}'")
 
 
-def story():
-    find("play", timeout=90)
+def go_home():
+    for _ in range(4):
+        if find("play", timeout=1, required=False):
+            return
+        tap("button-Back", timeout=5)
+    find("play")
+
+
+def modes():
     tap("play")
     shot("modes", "mode-color", "mode-shelf", "mode-shape", "mode-liquid", "mode-mixed")
-    for mode, tier, count in (("color", "medium", 3), ("shelf", "medium", 2), ("shape", "medium", 5), ("liquid", "hard", 2)):
+
+
+def difficulty():
+    tap("play")
+    tap("mode-color")
+    shot("difficulty", "tier-expert", "new-puzzle", "starter-color-beginner-01")
+
+
+def partly(mode, tier, count):
+    """A puzzle with some moves done and the next piece picked up."""
+    def step():
+        tap("play")
         tap("mode-" + mode)
-        if mode == "color":
-            shot("difficulty", "tier-expert", "new-puzzle", "starter-color-beginner-01")
         play(open_puzzle(mode, tier), count, hold=True)
         shot(mode, "put-back", "button-Hint")
-        tap("button-Back")
-        find("new-puzzle")
-        tap("button-Back")
-        find("mode-color")
+    return step
+
+
+def complete():
+    tap("play")
     tap("mode-mixed")
     play(open_puzzle("mixed", "easy"))
     find("next")
@@ -162,8 +179,40 @@ def story():
     tap("maybe-later", timeout=10)
     shot("complete", "next", "again")
     tap("choose")
-    play(open_puzzle("mixed", "medium"), 2)
-    shot("mixed", "button-Hint")
+
+
+STORY = (("modes", modes), ("difficulty", difficulty), ("color", partly("color", "medium", 3)), ("shelf", partly("shelf", "medium", 2)),
+         ("shape", partly("shape", "medium", 5)), ("liquid", partly("liquid", "hard", 2)), ("mixed", partly("mixed", "medium", 2)), ("complete", complete))
+
+
+def story():
+    """Every screen on its own, so that one run shows everything that is wrong. Any failure still fails the run."""
+    failed = []
+    find("play", timeout=90)
+    for identifier, step in STORY:
+        try:
+            go_home()
+            step()
+        except (RuntimeError, OSError, subprocess.SubprocessError) as exc:
+            failed.append(identifier)
+            print(f"::error::{identifier}: {str(exc)[:500]}", flush=True)
+            evidence(identifier)
+            subprocess.run(["xcrun", "simctl", "terminate", UDID, BUNDLE], check=False, timeout=60)
+            sim("launch", UDID, BUNDLE)
+            find("play", timeout=90)
+    if failed:
+        raise RuntimeError("Incomplete capture: " + ", ".join(failed))
+
+
+def evidence(identifier):
+    """Diagnostics only. Without capture.json the workflow fails."""
+    try:
+        if UDID:
+            sim("io", UDID, "screenshot", str(OUT / f"failure-{identifier}.png"), timeout=60)
+        if SESSION:
+            (OUT / f"failure-{identifier}.xml").write_text(wd("GET", "/source"), encoding="utf-8")
+    except (RuntimeError, OSError, subprocess.SubprocessError) as exc:
+        print("No evidence:", exc, flush=True)
 
 
 def create_simulator():
@@ -172,7 +221,7 @@ def create_simulator():
     runtimes = [r for r in json.loads(sim("list", "runtimes", "-j"))["runtimes"] if r.get("isAvailable") and ".iOS-" in r["identifier"]]
     runtimes.sort(key=lambda r: tuple(map(int, r["version"].split("."))), reverse=True)
     types = json.loads(sim("list", "devicetypes", "-j"))["devicetypes"]
-    wanted = [t for part in names for t in reversed(types) if part in t["name"] and t["name"].startswith("iPhone" if DEVICE == "iphone" else "iPad")]
+    wanted = [t for name in names for t in types if t["name"] == name]
     (OUT / "simulators.json").write_text(json.dumps({"runtimes": [r["version"] for r in runtimes], "types": [t["name"] for t in wanted]}, indent=2))
     for runtime in runtimes:
         for device in wanted:
@@ -189,9 +238,6 @@ def start(name, version):
     global SERVER, SESSION
     sim("boot", UDID)
     sim("bootstatus", UDID, "-b", timeout=900)
-    sim("status_bar", UDID, "override", "--time", "9:41", "--dataNetwork", "wifi", "--wifiMode", "active", "--wifiBars", "3",
-        "--batteryState", "charged", "--batteryLevel", "100")
-    sim("ui", UDID, "appearance", "light")
     if not APP.is_dir():
         raise RuntimeError(f"Simulator build not found: {APP}")
     sim("install", UDID, str(APP))
@@ -213,11 +259,24 @@ def start(name, version):
     for attempt in range(3):
         try:
             SESSION = request("POST", "/session", {"capabilities": {"alwaysMatch": capabilities, "firstMatch": [{}]}}, timeout=900)["sessionId"]
-            return
+            break
         except (OSError, http.client.HTTPException, RuntimeError) as exc:
             print(f"::warning::Appium session attempt {attempt + 1} failed: {str(exc)[:500]}", flush=True)
             time.sleep(10)
-    raise RuntimeError("No Appium session")
+    else:
+        raise RuntimeError("No Appium session")
+    # Only now, because a new simulator is busy for minutes after booting and once never answered.
+    for arguments in (("ui", UDID, "appearance", "light"),
+                      ("status_bar", UDID, "override", "--time", "9:41", "--dataNetwork", "wifi", "--wifiMode", "active", "--wifiBars", "3",
+                       "--batteryState", "charged", "--batteryLevel", "100")):
+        for attempt in range(3):
+            try:
+                sim(*arguments, timeout=60)
+                break
+            except subprocess.SubprocessError:
+                print(f"::warning::simctl {arguments[0]} did not answer", flush=True)
+        else:
+            raise RuntimeError(f"simctl {arguments[0]} never answered")
 
 
 def main():
@@ -233,14 +292,7 @@ def main():
                   "capturedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "screens": shots}
         (OUT / "capture.json").write_text(json.dumps(report, indent=2) + "\n")
     except BaseException:
-        # Diagnostics only. Without capture.json the workflow fails.
-        if UDID:
-            subprocess.run(["xcrun", "simctl", "io", UDID, "screenshot", str(OUT / "failure.png")], check=False)
-        if SESSION:
-            try:
-                (OUT / "failure.xml").write_text(wd("GET", "/source"))
-            except (RuntimeError, OSError):
-                pass
+        evidence("last")
         raise
     finally:
         if SESSION:

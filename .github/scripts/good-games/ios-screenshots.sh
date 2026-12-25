@@ -7,6 +7,7 @@ install_python
 stage_content
 install_ios
 dotnet build src/Good.Sort.App -f net11.0-ios -c Release -p:RuntimeIdentifier=iossimulator-arm64
+python3 "$SCRIPTS/release.py" verify-app src/Good.Sort.App/bin/Release/net11.0-ios/iossimulator-arm64/Good.Sort.App.app
 
 node --version
 export APPIUM_HOME="$TEMP_ROOT/goodsort-appium"

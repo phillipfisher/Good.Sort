@@ -68,6 +68,30 @@ def choose_version(target):
     print(f"Good Sort {version} ({build}) for app {app['id']}")
 
 
+def staged_content():
+    root = listing.ROOT / "obj/good-sort-content"
+    return {f"GoodSortContent/{f.relative_to(root).as_posix()}": f.read_bytes() for f in root.rglob("*") if f.is_file()}
+
+
+def check_content(read):
+    """The packaged puzzles and pictures must be the reviewed bytes, or the app refuses them."""
+    staged = staged_content()
+    require(any(n.endswith(".png") for n in staged) and any(n.endswith(".goodsort") for n in staged), "No staged content to compare with.")
+    changed = []
+    for name, content in staged.items():
+        try:
+            if read(name) != content:
+                changed.append(name)
+        except (KeyError, FileNotFoundError):
+            changed.append(name + " (missing)")
+    require(not changed, "The build changed the reviewed content: " + ", ".join(sorted(changed)[:5]))
+    print(f"All {len(staged)} content files are the reviewed ones.")
+
+
+def verify_app(path):
+    check_content(lambda name: (Path(path) / name).read_bytes())
+
+
 def verify_ipa():
     candidates = list(PUBLISH.glob("*.ipa"))
     require(len(candidates) == 1, f"Expected exactly one IPA in {PUBLISH}; found {len(candidates)}.")
@@ -88,6 +112,7 @@ def verify_ipa():
         require(app_path + "/PrivacyInfo.xcprivacy" in names, "The privacy manifest is missing.")
         privacy = plistlib.loads(archive.read(app_path + "/PrivacyInfo.xcprivacy"))
         require(privacy.get("NSPrivacyTracking") is False and not privacy.get("NSPrivacyCollectedDataTypes"), "The privacy manifest does not say what the app does.")
+        check_content(lambda name: archive.read(f"{app_path}/{name}"))
         require(not any(n.endswith((".py", ".pyc")) or "/.git" in n for n in names), "Authoring files must not ship.")
 
     expanded = Path(os.environ["RUNNER_TEMP"]) / "goodsort-ipa-check"
@@ -156,6 +181,7 @@ def delivery():
 
 if __name__ == "__main__":
     commands = {"check-source": source_identity, "version": lambda: choose_version(sys.argv[2]), "verify-ipa": verify_ipa,
+                "verify-app": lambda: verify_app(sys.argv[2]),
                 "upload-errors": upload_errors, "delivery": delivery}
     try:
         commands[sys.argv[1]]()
