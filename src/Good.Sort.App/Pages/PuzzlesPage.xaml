@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<i:AppPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           xmlns:i="clr-namespace:Good.Sort.App.Infrastructure"
+           xmlns:c="clr-namespace:Good.Sort.App.Controls"
+           xmlns:s="clr-namespace:Good.Sort.App.Resources.Strings"
+           xmlns:f="clr-namespace:Good.Frame.Controls;assembly=Good.Frame"
+           x:Class="Good.Sort.App.Pages.PuzzlesPage"
+           Title="{x:Static s:AppResources.ChoosePuzzle}">
+    <Grid RowDefinitions="Auto,*">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="16,12">
+            <c:IconButton Icon="Back" IsCompact="True" Text="{x:Static s:AppResources.Back}" Clicked="OnBackClicked" />
+            <Label Grid.Column="1" x:Name="TitleLabel" Style="{StaticResource Title}" VerticalOptions="Center" />
+            <c:IconButton Grid.Column="2" Icon="Help" IsCompact="True" Text="{x:Static s:AppResources.Help}" Clicked="OnHelp" />
+        </Grid>
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16,0,16,28" Spacing="14" MaximumWidthRequest="720">
+                <Label x:Name="RuleLabel" Style="{StaticResource Note}" FontSize="16" />
+                <Button x:Name="ContinueButton" Style="{StaticResource Primary}" MinimumHeightRequest="64" Clicked="OnContinue" AutomationId="continue" />
+                <Label Text="{x:Static s:AppResources.Difficulty}" Style="{StaticResource Heading}" />
+                <FlexLayout x:Name="Tiers" Wrap="Wrap" JustifyContent="Start" />
+                <Label x:Name="UnavailableLabel" Text="{x:Static s:AppResources.ModeUnavailable}" IsVisible="False" />
+                <Label x:Name="StartersLabel" Text="{x:Static s:AppResources.StarterPuzzles}" Style="{StaticResource Heading}" />
+                <Grid x:Name="Starters" ColumnDefinitions="*,*" ColumnSpacing="14" />
+                <Button x:Name="NewButton" Text="{x:Static s:AppResources.NewPuzzle}" Style="{StaticResource Primary}" Clicked="OnNew" AutomationId="new-puzzle" />
+                <Label x:Name="NewNote" Text="{x:Static s:AppResources.NewPuzzleNote}" Style="{StaticResource Note}" HorizontalTextAlignment="Center" />
+                <ActivityIndicator x:Name="Busy" IsVisible="False" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</i:AppPage>

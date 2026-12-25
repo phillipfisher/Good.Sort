@@ -107,7 +107,7 @@ public sealed class BoardLayout
         var head = options.Compact ? 3f : 12f;
         var label = puzzle.Mode == SortMode.Mixed ? options.Compact ? 14f : 46f : 0f;
         var aspect = puzzle.Mode == SortMode.Liquid ? 1.5f : 1.1f;
-        var (min, max) = options.Compact ? (4f, 40f) : options.Large ? (50f, 92f) : (28f, 70f);
+        var (min, max) = options.Compact ? (4f, 40f) : options.Large ? (50f, 112f) : (28f, 96f);
         var minWidth = options.Compact ? 10f : Math.Max(puzzle.Mode == SortMode.Mixed ? 64 : 56, (min * aspect) + (2 * pad));
         var maxColumns = width < SmallWidth && height > width && !options.Compact ? Math.Min(4, count) : count;
         maxColumns = Math.Clamp((int)((width + gap) / (minWidth + gap)), 1, maxColumns);
@@ -148,7 +148,7 @@ public sealed class BoardLayout
         var side = gap * 1.5f;
         var pad = options.Compact ? 2f : 5f;
         var board = options.Compact ? 2f : 7f;
-        var (min, max) = options.Compact ? (4f, 34f) : options.Large ? (56f, 100f) : (MinTouch, 80f);
+        var (min, max) = options.Compact ? (4f, 34f) : options.Large ? (56f, 112f) : (MinTouch, 96f);
         var maxColumns = Math.Clamp((int)((width + side) / ((min * capacity) + (2 * pad) + side)), 1, count);
         var (columns, unit) = (maxColumns, 0f);
         for (var c = maxColumns; c >= 1; c--)

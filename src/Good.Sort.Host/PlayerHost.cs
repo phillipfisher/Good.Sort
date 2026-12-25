@@ -56,7 +56,7 @@ public class PlayerHost : IGameProfileHost
         },
         cancellationToken);
 
-    public async Task LoadAsync(ProfileSummary profile, CancellationToken cancellationToken)
+    public virtual async Task LoadAsync(ProfileSummary profile, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(profile);
         if (Game is { } open)

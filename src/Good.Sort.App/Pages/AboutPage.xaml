@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<i:AppPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           xmlns:i="clr-namespace:Good.Sort.App.Infrastructure"
+           xmlns:c="clr-namespace:Good.Sort.App.Controls"
+           xmlns:s="clr-namespace:Good.Sort.App.Resources.Strings"
+           xmlns:f="clr-namespace:Good.Frame.Controls;assembly=Good.Frame"
+           x:Class="Good.Sort.App.Pages.AboutPage"
+           Title="{x:Static s:AppResources.About}">
+    <Grid RowDefinitions="Auto,*">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="16,12">
+            <c:IconButton Icon="Back" IsCompact="True" Text="{x:Static s:AppResources.Back}" Clicked="OnBackClicked" />
+            <Label Grid.Column="1" Text="{x:Static s:AppResources.About}" Style="{StaticResource Title}" VerticalOptions="Center" />
+        </Grid>
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16,0,16,28" Spacing="14" MaximumWidthRequest="640">
+                <Label Text="{x:Static s:AppResources.AppName}" Style="{StaticResource Title}" />
+                <Label Text="{x:Static s:AppResources.AboutText}" />
+                <Label x:Name="VersionLabel" Style="{StaticResource Note}" />
+                <Label Text="{x:Static s:AppResources.DevelopmentBuild}" Style="{StaticResource Note}" />
+                <Button Text="{x:Static s:AppResources.OpenFamily}" Style="{StaticResource Secondary}" Clicked="OnFamily" AutomationId="family" />
+                <Label Text="{x:Static s:AppResources.OpenFamilyNote}" Style="{StaticResource Note}" />
+                <Button Text="{x:Static s:AppResources.Privacy}" Style="{StaticResource Secondary}" Clicked="OnPrivacy" AutomationId="privacy" />
+                <Button Text="{x:Static s:AppResources.Licenses}" Style="{StaticResource Secondary}" Clicked="OnLicenses" AutomationId="licenses" />
+                <Label x:Name="DocumentLabel" IsVisible="False" FontSize="14" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</i:AppPage>

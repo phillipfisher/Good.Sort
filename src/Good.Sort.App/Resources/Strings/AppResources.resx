@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppName" xml:space="preserve"><value>Good Sort</value></data>
+  <data name="Tagline" xml:space="preserve"><value>Sort things. Feel good.</value></data>
+  <data name="Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Play" xml:space="preserve"><value>Play</value></data>
+  <data name="Continue" xml:space="preserve"><value>Continue</value></data>
+  <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="About" xml:space="preserve"><value>About</value></data>
+  <data name="Help" xml:space="preserve"><value>How to play</value></data>
+  <data name="Frames" xml:space="preserve"><value>Avatar frames</value></data>
+  <data name="ProgressOne" xml:space="preserve"><value>1 puzzle solved</value></data>
+  <data name="ProgressMany" xml:space="preserve"><value>{0} puzzles solved</value></data>
+  <data name="ProgressHome" xml:space="preserve"><value>{0} of {1} starter puzzles sorted</value></data>
+  <data name="ProgressMade" xml:space="preserve"><value>{0} new puzzles sorted</value></data>
+  <data name="ProgressMadeOne" xml:space="preserve"><value>1 new puzzle sorted</value></data>
+  <data name="ContinueCard" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="ChooseMode" xml:space="preserve"><value>Choose a game</value></data>
+  <data name="ChoosePuzzle" xml:space="preserve"><value>Choose a puzzle</value></data>
+  <data name="Difficulty" xml:space="preserve"><value>Difficulty</value></data>
+  <data name="StarterPuzzles" xml:space="preserve"><value>Starter puzzles</value></data>
+  <data name="NewPuzzle" xml:space="preserve"><value>New puzzle</value></data>
+  <data name="NewPuzzleNote" xml:space="preserve"><value>Always a fresh one, made on this device.</value></data>
+  <data name="ModeUnavailable" xml:space="preserve"><value>This game cannot be played because its files are damaged. Installing Good Sort again repairs it.</value></data>
+  <data name="Solved" xml:space="preserve"><value>solved</value></data>
+  <data name="BestMoves" xml:space="preserve"><value>Sorted in {0} moves</value></data>
+  <data name="NotYet" xml:space="preserve"><value>Ready to sort</value></data>
+  <data name="Creating" xml:space="preserve"><value>Making a new puzzle…</value></data>
+  <data name="PuzzleStarter" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="PuzzleGenerated" xml:space="preserve"><value>{0}, new puzzle {1}</value></data>
+  <data name="Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="Redo" xml:space="preserve"><value>Redo</value></data>
+  <data name="Hint" xml:space="preserve"><value>Hint</value></data>
+  <data name="Restart" xml:space="preserve"><value>Start over</value></data>
+  <data name="Moves" xml:space="preserve"><value>{0} moves</value></data>
+  <data name="MovesOne" xml:space="preserve"><value>1 move</value></data>
+  <data name="MovesNone" xml:space="preserve"><value>No moves yet</value></data>
+  <data name="Holding" xml:space="preserve"><value>{0}. Choose where it goes.</value></data>
+  <data name="PutBack" xml:space="preserve"><value>Put back</value></data>
+  <data name="HintMove" xml:space="preserve"><value>Try this: {0} to {1}.</value></data>
+  <data name="HintNone" xml:space="preserve"><value>No hint found from here. Undo a few steps and try again.</value></data>
+  <data name="HintSearching" xml:space="preserve"><value>Looking for a hint…</value></data>
+  <data name="ReplaceTitle" xml:space="preserve"><value>Start this puzzle?</value></data>
+  <data name="ReplaceText" xml:space="preserve"><value>Your unfinished {0} puzzle, {1}, will be replaced.</value></data>
+  <data name="ReplaceYes" xml:space="preserve"><value>Start</value></data>
+  <data name="ReplaceNo" xml:space="preserve"><value>Keep mine</value></data>
+  <data name="RestartTitle" xml:space="preserve"><value>Start over?</value></data>
+  <data name="RestartText" xml:space="preserve"><value>All pieces go back to where they began.</value></data>
+  <data name="RestartNo" xml:space="preserve"><value>Keep playing</value></data>
+  <data name="DoneTitle" xml:space="preserve"><value>Nicely sorted!</value></data>
+  <data name="Next" xml:space="preserve"><value>Next puzzle</value></data>
+  <data name="PlayAgain" xml:space="preserve"><value>Play again</value></data>
+  <data name="SaveFailedTitle" xml:space="preserve"><value>Not saved yet</value></data>
+  <data name="SaveFailedText" xml:space="preserve"><value>Good Sort could not save the last step. Free up some storage if the device is full, then try again.</value></data>
+  <data name="TryAgain" xml:space="preserve"><value>Try again</value></data>
+  <data name="RecoveredTitle" xml:space="preserve"><value>Your game was repaired</value></data>
+  <data name="RecoveredText" xml:space="preserve"><value>The latest save was damaged, so Good Sort opened the one before it. The last steps may be missing.</value></data>
+  <data name="UnfinishedTitle" xml:space="preserve"><value>Saved game found</value></data>
+  <data name="UnfinishedText" xml:space="preserve"><value>The very first save was interrupted, but it can be read. Do you want to use it?</value></data>
+  <data name="UnfinishedYes" xml:space="preserve"><value>Use it</value></data>
+  <data name="UnfinishedNo" xml:space="preserve"><value>Start fresh</value></data>
+  <data name="SaveDamagedTitle" xml:space="preserve"><value>This game could not be opened</value></data>
+  <data name="SaveDamagedText" xml:space="preserve"><value>The saved game of this player is damaged. Nothing was deleted. Other players can still play.</value></data>
+  <data name="SaveNewerText" xml:space="preserve"><value>This game was saved by a newer version of Good Sort. Update the app to continue. Nothing was changed.</value></data>
+  <data name="ContentDamagedTitle" xml:space="preserve"><value>Good Sort is damaged</value></data>
+  <data name="ContentDamagedText" xml:space="preserve"><value>Some of the app’s own files cannot be read. Installing Good Sort again repairs it. Saved games are not affected.</value></data>
+  <data name="GroupPlay" xml:space="preserve"><value>Playing</value></data>
+  <data name="GroupLook" xml:space="preserve"><value>Look and accessibility</value></data>
+  <data name="GroupFeel" xml:space="preserve"><value>Feedback</value></data>
+  <data name="GroupMore" xml:space="preserve"><value>More</value></data>
+  <data name="LittleHands" xml:space="preserve"><value>Little Hands</value></data>
+  <data name="LittleHandsNote" xml:space="preserve"><value>Bigger pieces, fewer words. The rules stay the same.</value></data>
+  <data name="Drag" xml:space="preserve"><value>Drag pieces</value></data>
+  <data name="DragNote" xml:space="preserve"><value>Tapping always works too.</value></data>
+  <data name="Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="AppearanceSystem" xml:space="preserve"><value>Same as device</value></data>
+  <data name="AppearanceLight" xml:space="preserve"><value>Light</value></data>
+  <data name="AppearanceDark" xml:space="preserve"><value>Dark</value></data>
+  <data name="ReduceMotion" xml:space="preserve"><value>Always reduce motion</value></data>
+  <data name="ReduceMotionNote" xml:space="preserve"><value>Otherwise the device setting is used.</value></data>
+  <data name="SymbolsNote" xml:space="preserve"><value>Every color also has its own symbol. Symbols are always shown.</value></data>
+  <data name="Haptics" xml:space="preserve"><value>Vibration</value></data>
+  <data name="HapticsNote" xml:space="preserve"><value>A light tap when a piece is placed.</value></data>
+  <data name="OpenFamily" xml:space="preserve"><value>Open Good Family</value></data>
+  <data name="OpenFamilyNote" xml:space="preserve"><value>Players, PINs and playtime are managed in the free Good Family app.</value></data>
+  <data name="FamilyMissing" xml:space="preserve"><value>Good Family is not installed on this device. It is optional.</value></data>
+  <data name="AboutText" xml:space="preserve"><value>A cozy little set of sorting games. Completely free, no ads, no purchases, no account, no internet needed.</value></data>
+  <data name="Version" xml:space="preserve"><value>Version {0} ({1})</value></data>
+  <data name="ContentVersion" xml:space="preserve"><value>Puzzles {0}</value></data>
+  <data name="Privacy" xml:space="preserve"><value>Privacy</value></data>
+  <data name="Licenses" xml:space="preserve"><value>Licenses</value></data>
+  <data name="DevelopmentBuild" xml:space="preserve"><value>Development build. The icon and app ID are not final.</value></data>
+  <data name="WhyFull" xml:space="preserve"><value>It is full.</value></data>
+  <data name="WhyColor" xml:space="preserve"><value>The top bead has another color.</value></data>
+  <data name="WhyLiquid" xml:space="preserve"><value>The top liquid has another color.</value></data>
+  <data name="WhyShape" xml:space="preserve"><value>It has another shape.</value></data>
+  <data name="WhyOther" xml:space="preserve"><value>It cannot go there.</value></data>
+  <data name="PickFirst" xml:space="preserve"><value>Choose a piece first.</value></data>
+  <data name="Tube" xml:space="preserve"><value>Tube {0}</value></data>
+  <data name="Jar" xml:space="preserve"><value>Jar {0}</value></data>
+  <data name="Shelf" xml:space="preserve"><value>Shelf {0}</value></data>
+  <data name="ShapeOutline" xml:space="preserve"><value>{0} outline</value></data>
+  <data name="Tray" xml:space="preserve"><value>Tray</value></data>
+  <data name="SpareBin" xml:space="preserve"><value>Spare bin {0}</value></data>
+  <data name="ColorBin" xml:space="preserve"><value>Bin {0}, color goal {1}</value></data>
+  <data name="ShapeBin" xml:space="preserve"><value>Bin {0}, shape goal {1}</value></data>
+  <data name="ColoredShape" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="PositionIn" xml:space="preserve"><value>{0}, position {1}</value></data>
+  <data name="CountOf" xml:space="preserve"><value>{0} of {1}</value></data>
+  <data name="FromTop" xml:space="preserve"><value>from the top: {0}</value></data>
+  <data name="StateEmpty" xml:space="preserve"><value>empty</value></data>
+  <data name="StateSelected" xml:space="preserve"><value>selected</value></data>
+  <data name="StateSorted" xml:space="preserve"><value>sorted</value></data>
+  <data name="StateCanGoHere" xml:space="preserve"><value>can go here</value></data>
+  <data name="WordColor" xml:space="preserve"><value>COLOR</value></data>
+  <data name="WordShape" xml:space="preserve"><value>SHAPE</value></data>
+  <data name="WordSpare" xml:space="preserve"><value>SPARE</value></data>
+  <data name="RuleColor" xml:space="preserve"><value>Move the top bead until every tube has one color.</value></data>
+  <data name="RuleShelf" xml:space="preserve"><value>Put the same things together on each shelf.</value></data>
+  <data name="RuleShape" xml:space="preserve"><value>Drop every piece on its matching outline.</value></data>
+  <data name="RuleLiquid" xml:space="preserve"><value>Pour until every jar holds one color.</value></data>
+  <data name="RuleMixed" xml:space="preserve"><value>Fill each bin with its color or its shape.</value></data>
+  <data name="HelpColor" xml:space="preserve"><value>Tap a tube to pick up its top bead, then tap where it goes. A bead goes into an empty tube or onto the same color.</value></data>
+  <data name="HelpShelf" xml:space="preserve"><value>Tap a thing, then tap a shelf with space. When a shelf is full of one thing, it is sorted.</value></data>
+  <data name="HelpShape" xml:space="preserve"><value>Tap a piece, then tap the outline with the same shape. Colors do not matter here.</value></data>
+  <data name="HelpLiquid" xml:space="preserve"><value>Tap a jar, then tap where to pour. Liquid goes into an empty jar or onto the same color, as much as fits.</value></data>
+  <data name="HelpMixed" xml:space="preserve"><value>Each bin wants a color or a shape. Move the top piece to any bin with space. At the end, spare bins must be empty.</value></data>
+  <data name="HelpDrag" xml:space="preserve"><value>You can also drag pieces.</value></data>
+  <data name="HelpDemo" xml:space="preserve"><value>Example of two moves</value></data>
+  <data name="Skip" xml:space="preserve"><value>Got it</value></data>
+  <data name="FrameUnlocked" xml:space="preserve"><value>New frame unlocked</value></data>
+  <data name="FrameEquip" xml:space="preserve"><value>Use frame</value></data>
+  <data name="FrameLater" xml:space="preserve"><value>Maybe later</value></data>
+  <data name="FrameChoose" xml:space="preserve"><value>Avatar frames</value></data>
+  <data name="FrameNone" xml:space="preserve"><value>No frame</value></data>
+  <data name="FrameDone" xml:space="preserve"><value>Done</value></data>
+  <data name="FrameEquipped" xml:space="preserve"><value>In use</value></data>
+  <data name="SortModeColor" xml:space="preserve"><value>Color Sort</value></data>
+  <data name="SortModeShelf" xml:space="preserve"><value>Shelf Sort</value></data>
+  <data name="SortModeShape" xml:space="preserve"><value>Shape Sort</value></data>
+  <data name="SortModeLiquid" xml:space="preserve"><value>Liquid Sort</value></data>
+  <data name="SortModeMixed" xml:space="preserve"><value>Mixed Sort</value></data>
+  <data name="DifficultyBeginner" xml:space="preserve"><value>Beginner</value></data>
+  <data name="DifficultyEasy" xml:space="preserve"><value>Easy</value></data>
+  <data name="DifficultyMedium" xml:space="preserve"><value>Medium</value></data>
+  <data name="DifficultyHard" xml:space="preserve"><value>Hard</value></data>
+  <data name="DifficultyExpert" xml:space="preserve"><value>Expert</value></data>
+  <data name="SortColorRose" xml:space="preserve"><value>Rose</value></data>
+  <data name="SortColorAmber" xml:space="preserve"><value>Amber</value></data>
+  <data name="SortColorMint" xml:space="preserve"><value>Mint</value></data>
+  <data name="SortColorSky" xml:space="preserve"><value>Sky</value></data>
+  <data name="SortColorViolet" xml:space="preserve"><value>Violet</value></data>
+  <data name="SortColorOrange" xml:space="preserve"><value>Orange</value></data>
+  <data name="SortColorTeal" xml:space="preserve"><value>Teal</value></data>
+  <data name="SortColorNavy" xml:space="preserve"><value>Navy</value></data>
+  <data name="SortColorLime" xml:space="preserve"><value>Lime</value></data>
+  <data name="SortColorPlum" xml:space="preserve"><value>Plum</value></data>
+  <data name="SortShapeCircle" xml:space="preserve"><value>Circle</value></data>
+  <data name="SortShapeSquare" xml:space="preserve"><value>Square</value></data>
+  <data name="SortShapeTriangle" xml:space="preserve"><value>Triangle</value></data>
+  <data name="SortShapeDiamond" xml:space="preserve"><value>Diamond</value></data>
+  <data name="SortShapeStar" xml:space="preserve"><value>Star</value></data>
+  <data name="SortShapeHeart" xml:space="preserve"><value>Heart</value></data>
+  <data name="SortShapeHexagon" xml:space="preserve"><value>Hexagon</value></data>
+  <data name="SortShapeCrescent" xml:space="preserve"><value>Crescent</value></data>
+  <data name="SortShapeCross" xml:space="preserve"><value>Cross</value></data>
+  <data name="SortShapeOval" xml:space="preserve"><value>Oval</value></data>
+  <data name="SortObjectApple" xml:space="preserve"><value>Apple</value></data>
+  <data name="SortObjectPear" xml:space="preserve"><value>Pear</value></data>
+  <data name="SortObjectLeaf" xml:space="preserve"><value>Leaf</value></data>
+  <data name="SortObjectBall" xml:space="preserve"><value>Ball</value></data>
+  <data name="SortObjectBook" xml:space="preserve"><value>Book</value></data>
+  <data name="SortObjectCup" xml:space="preserve"><value>Cup</value></data>
+  <data name="SortObjectBoat" xml:space="preserve"><value>Boat</value></data>
+  <data name="SortObjectKite" xml:space="preserve"><value>Kite</value></data>
+  <data name="SortObjectFlower" xml:space="preserve"><value>Flower</value></data>
+  <data name="SortObjectShell" xml:space="preserve"><value>Shell</value></data>
+</root>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="456" viewBox="0 0 456 456">
+  <!-- Development icon. The candidate in design/brand is waiting for the owner's approval. -->
+  <g stroke="#202B3C" stroke-width="10">
+    <rect x="28" y="20" width="118" height="290" rx="56" fill="#FFFFFF"/><rect x="169" y="20" width="118" height="290" rx="56" fill="#FFFFFF"/><rect x="310" y="20" width="118" height="290" rx="56" fill="#FFFFFF"/>
+    <g fill="#D33F66"><circle cx="87" cy="85" r="36"/><circle cx="87" cy="165" r="36"/><circle cx="87" cy="245" r="36"/></g>
+    <g fill="#F3B529"><circle cx="228" cy="85" r="36"/><circle cx="228" cy="165" r="36"/><circle cx="228" cy="245" r="36"/></g>
+    <g fill="#53B2E4"><circle cx="369" cy="165" r="36"/><circle cx="369" cy="245" r="36"/></g>
+  </g>
+  <rect x="28" y="336" width="400" height="104" rx="22" fill="#202B3C"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M104 360v56h20a28 28 0 0 0 0-56z"/><path d="M246 360h-42v56h42M204 388h36"/><path d="M290 360l25 56 25-56"/>
+  </g>
+</svg>

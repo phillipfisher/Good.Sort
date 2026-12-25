@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<i:AppPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           xmlns:i="clr-namespace:Good.Sort.App.Infrastructure"
+           xmlns:c="clr-namespace:Good.Sort.App.Controls"
+           xmlns:s="clr-namespace:Good.Sort.App.Resources.Strings"
+           xmlns:f="clr-namespace:Good.Frame.Controls;assembly=Good.Frame"
+           x:Class="Good.Sort.App.Pages.SettingsPage"
+           Title="{x:Static s:AppResources.Settings}">
+    <Grid RowDefinitions="Auto,*">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="16,12">
+            <c:IconButton Icon="Back" IsCompact="True" Text="{x:Static s:AppResources.Back}" Clicked="OnBackClicked" />
+            <Label Grid.Column="1" Text="{x:Static s:AppResources.Settings}" Style="{StaticResource Title}" VerticalOptions="Center" />
+        </Grid>
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16,0,16,28" Spacing="12" MaximumWidthRequest="640">
+                <Label Text="{x:Static s:AppResources.GroupPlay}" Style="{StaticResource Heading}" />
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="12">
+                        <Grid x:Name="LittleRow" ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="52">
+                            <VerticalStackLayout VerticalOptions="Center">
+                                <Label Text="{x:Static s:AppResources.LittleHands}" />
+                                <Label Text="{x:Static s:AppResources.LittleHandsNote}" Style="{StaticResource Note}" />
+                            </VerticalStackLayout>
+                            <Switch x:Name="LittleSwitch" Grid.Column="1" VerticalOptions="Center" Toggled="OnLittle" SemanticProperties.Description="{x:Static s:AppResources.LittleHands}" SemanticProperties.Hint="{x:Static s:AppResources.LittleHandsNote}" AutomationId="little" />
+                        </Grid>
+                        <Grid x:Name="DragRow" ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="52">
+                            <VerticalStackLayout VerticalOptions="Center">
+                                <Label Text="{x:Static s:AppResources.Drag}" />
+                                <Label Text="{x:Static s:AppResources.DragNote}" Style="{StaticResource Note}" />
+                            </VerticalStackLayout>
+                            <Switch x:Name="DragSwitch" Grid.Column="1" VerticalOptions="Center" Toggled="OnDrag" SemanticProperties.Description="{x:Static s:AppResources.Drag}" SemanticProperties.Hint="{x:Static s:AppResources.DragNote}" AutomationId="drag" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+                <Label Text="{x:Static s:AppResources.GroupLook}" Style="{StaticResource Heading}" />
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="12">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="52">
+                            <Label Text="{x:Static s:AppResources.Appearance}" VerticalOptions="Center" />
+                            <Picker x:Name="AppearancePicker" Grid.Column="1" MinimumWidthRequest="150" MinimumHeightRequest="48" SelectedIndexChanged="OnAppearance" SemanticProperties.Description="{x:Static s:AppResources.Appearance}" AutomationId="appearance" />
+                        </Grid>
+                        <Grid x:Name="MotionRow" ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="52">
+                            <VerticalStackLayout VerticalOptions="Center">
+                                <Label Text="{x:Static s:AppResources.ReduceMotion}" />
+                                <Label Text="{x:Static s:AppResources.ReduceMotionNote}" Style="{StaticResource Note}" />
+                            </VerticalStackLayout>
+                            <Switch x:Name="MotionSwitch" Grid.Column="1" VerticalOptions="Center" Toggled="OnMotion" SemanticProperties.Description="{x:Static s:AppResources.ReduceMotion}" SemanticProperties.Hint="{x:Static s:AppResources.ReduceMotionNote}" AutomationId="motion" />
+                        </Grid>
+                        <Label Text="{x:Static s:AppResources.SymbolsNote}" Style="{StaticResource Note}" />
+                    </VerticalStackLayout>
+                </Border>
+                <VerticalStackLayout x:Name="HapticsGroup" Spacing="12">
+                <Label Text="{x:Static s:AppResources.GroupFeel}" Style="{StaticResource Heading}" />
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="12">
+                        <Grid x:Name="HapticsRow" ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="52">
+                            <VerticalStackLayout VerticalOptions="Center">
+                                <Label Text="{x:Static s:AppResources.Haptics}" />
+                                <Label Text="{x:Static s:AppResources.HapticsNote}" Style="{StaticResource Note}" />
+                            </VerticalStackLayout>
+                            <Switch x:Name="HapticsSwitch" Grid.Column="1" VerticalOptions="Center" Toggled="OnHaptics" SemanticProperties.Description="{x:Static s:AppResources.Haptics}" SemanticProperties.Hint="{x:Static s:AppResources.HapticsNote}" AutomationId="haptics" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+                </VerticalStackLayout>
+                <Button x:Name="FramesButton" Text="{x:Static s:AppResources.Frames}" Style="{StaticResource Secondary}" Clicked="OnFrames" AutomationId="frames" />
+                <Button Text="{x:Static s:AppResources.About}" Style="{StaticResource Secondary}" Clicked="OnAbout" AutomationId="about" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</i:AppPage>

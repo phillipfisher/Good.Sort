@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<i:AppPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           xmlns:i="clr-namespace:Good.Sort.App.Infrastructure"
+           xmlns:c="clr-namespace:Good.Sort.App.Controls"
+           xmlns:s="clr-namespace:Good.Sort.App.Resources.Strings"
+           xmlns:f="clr-namespace:Good.Frame.Controls;assembly=Good.Frame"
+           x:Class="Good.Sort.App.Pages.ModesPage"
+           Title="{x:Static s:AppResources.ChooseMode}">
+    <Grid RowDefinitions="Auto,*">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="16,12">
+            <c:IconButton Icon="Back" IsCompact="True" Text="{x:Static s:AppResources.Back}" Clicked="OnBackClicked" />
+            <Label Grid.Column="1" Text="{x:Static s:AppResources.ChooseMode}" Style="{StaticResource Title}" VerticalOptions="Center" />
+        </Grid>
+        <ScrollView Grid.Row="1">
+            <Grid x:Name="Tiles" ColumnSpacing="12" RowSpacing="12" Padding="16,0,16,24" MaximumWidthRequest="1120" />
+        </ScrollView>
+    </Grid>
+</i:AppPage>

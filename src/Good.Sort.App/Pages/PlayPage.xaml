@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<i:AppPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           xmlns:i="clr-namespace:Good.Sort.App.Infrastructure"
+           xmlns:c="clr-namespace:Good.Sort.App.Controls"
+           xmlns:s="clr-namespace:Good.Sort.App.Resources.Strings"
+           xmlns:f="clr-namespace:Good.Frame.Controls;assembly=Good.Frame"
+           x:Class="Good.Sort.App.Pages.PlayPage"
+           Title="{x:Static s:AppResources.Play}">
+    <Grid x:Name="Stage" RowDefinitions="Auto,Auto,*,Auto">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="12,8,12,4">
+            <c:IconButton Icon="Back" IsCompact="True" Text="{x:Static s:AppResources.Back}" Clicked="OnBackClicked" />
+            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                <Label x:Name="ModeLabel" Style="{StaticResource Heading}" LineBreakMode="TailTruncation" />
+                <Label x:Name="NameLabel" Style="{StaticResource Note}" LineBreakMode="TailTruncation" />
+            </VerticalStackLayout>
+            <c:IconButton Grid.Column="2" Icon="Help" IsCompact="True" Text="{x:Static s:AppResources.Help}" Clicked="OnHelp" />
+        </Grid>
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="8" Padding="16,0,12,0" MinimumHeightRequest="48">
+            <Label x:Name="StatusLabel" VerticalOptions="Center" MaxLines="3" AutomationId="status" />
+            <Button x:Name="PutBackButton" Grid.Column="1" Text="{x:Static s:AppResources.PutBack}" Style="{StaticResource Secondary}" FontSize="15" MinimumHeightRequest="48" Padding="12,4" VerticalOptions="Center" Clicked="OnPutBack" AutomationId="put-back" />
+        </Grid>
+        <c:BoardView x:Name="Board" Grid.Row="2" Margin="6,2" />
+        <Grid x:Name="Tools" Grid.Row="3" ColumnDefinitions="*,*,*,*" ColumnSpacing="8" Padding="12,4,12,12" MaximumWidthRequest="560" MinimumHeightRequest="64">
+            <c:IconButton x:Name="UndoButton" Icon="Undo" Text="{x:Static s:AppResources.Undo}" Clicked="OnUndo" />
+            <c:IconButton x:Name="RedoButton" Grid.Column="1" Icon="Redo" Text="{x:Static s:AppResources.Redo}" Clicked="OnRedo" />
+            <c:IconButton x:Name="HintButton" Grid.Column="2" Icon="Hint" Text="{x:Static s:AppResources.Hint}" Clicked="OnHint" />
+            <c:IconButton x:Name="RestartButton" Grid.Column="3" Icon="Restart" Text="{x:Static s:AppResources.Restart}" Clicked="OnRestart" />
+        </Grid>
+        <Border x:Name="DonePanel" Grid.Row="3" Style="{StaticResource Card}" Margin="12,4,12,12" Padding="14" MaximumWidthRequest="620" IsVisible="False" StrokeThickness="2" Stroke="{AppThemeBinding Light={StaticResource SuccessLight}, Dark={StaticResource SuccessDark}}">
+            <VerticalStackLayout Spacing="10">
+                <Label x:Name="DoneLabel" Text="{x:Static s:AppResources.DoneTitle}" Style="{StaticResource Title}" HorizontalTextAlignment="Center" />
+                <Label x:Name="DoneNote" Style="{StaticResource Note}" HorizontalTextAlignment="Center" />
+                <Button x:Name="NextButton" Text="{x:Static s:AppResources.Next}" Style="{StaticResource Primary}" Clicked="OnNext" AutomationId="next" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button x:Name="AgainButton" Text="{x:Static s:AppResources.PlayAgain}" Style="{StaticResource Secondary}" Clicked="OnAgain" AutomationId="again" />
+                    <Button x:Name="ChooseButton" Grid.Column="1" Text="{x:Static s:AppResources.ChoosePuzzle}" Style="{StaticResource Secondary}" Clicked="OnChoose" AutomationId="choose" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</i:AppPage>

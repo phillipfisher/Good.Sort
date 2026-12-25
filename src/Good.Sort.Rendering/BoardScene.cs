@@ -40,7 +40,7 @@ public sealed class BoardScene(BoardArt art)
     private bool _finger;
 
     /// <summary>Room around the board for rings and marks that reach over its edge.</summary>
-    public float Inset => Compact ? 0 : 10;
+    public float Inset => Compact ? 2 : 10;
 
     public Rules? Rules { get; private set; }
 
