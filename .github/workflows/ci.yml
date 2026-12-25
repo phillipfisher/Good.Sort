@@ -41,3 +41,37 @@ jobs:
         env:
           GOOD_SORT_STATE_OUTPUT: ${{ github.workspace }}/artifacts/states
       - run: python tools/check_states.py artifacts/states
+
+  android:
+    name: Android release build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/content
+      - uses: ./.github/actions/setup
+        with:
+          workloads: maui-android
+      # Signed with a debug key and the development app ID. This is not a store build.
+      - run: dotnet publish src/Good.Sort.App -c Release -f net11.0-android
+
+  windows:
+    name: Windows build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/content
+      - uses: ./.github/actions/setup
+        with:
+          workloads: maui
+      - run: dotnet build src/Good.Sort.App -c Release -f net11.0-windows10.0.19041.0
+
+  ios:
+    name: iOS simulator build
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/content
+      - uses: ./.github/actions/setup
+        with:
+          workloads: maui-ios maui-android
+      - run: dotnet build src/Good.Sort.App -c Debug -f net11.0-ios -p:RuntimeIdentifier=iossimulator-arm64
