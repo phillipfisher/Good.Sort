@@ -11,7 +11,7 @@ Observed 2026-12-24 while preparing the handoff; pin current main at each implem
 | Good.Sort | 827fe9a690a23ef8a007faf7959da332c22e3925 | initial .gitignore + LICENSE preserved |
 | [Good.Sort.Content](https://github.com/phillipfisher/Good.Sort.Content/tree/6021b00d368e636a8d35e92f3d41011f2d76952c) | 6021b00d368e636a8d35e92f3d41011f2d76952c | authoritative content snapshot, pinned by eng/content.lock.json |
 
-**Implementation pins, 2026-12-24:** Good.Games, Good.Frame, GoodPixel and Good.Sort.Content as above; Good.Family main moved to `cbc075ab4d3e8adb4c1aeffd64f58f691829deeb`. The packages in use and their source commits are in [packages/README.md](../packages/README.md).
+**Implementation pins, 2026-12-24:** Good.Games, Good.Frame, GoodPixel and Good.Sort.Content as above; Good.Family main moved to `cbc075ab4d3e8adb4c1aeffd64f58f691829deeb`. The Apple actions use Good.Games `c2b3e1bd7c2ed67c39a999ec02b15be7582741e2`. The packages in use and their source commits are in [packages/README.md](../packages/README.md).
 
 Read Good.Games AGENTS/CLAUDE, charter, DEVELOPMENT, UI-STANDARDS, BRAND, ACCESSIBILITY, CONTENT-STANDARDS, FEEDBACK, FAMILY-INTEGRATION, PRIVACY, PUBLISHING, RELEASE-CHECKLIST, CHANGE-MANAGEMENT, GAME-BRIEFS, ROADMAP, CATALOG and catalog/games.json. Good.Frame QUICKSTART, FRAMEWORK, FAMILY-INTEGRATION, CATALOG, STATUS, actual catalog, SDK/package props, sample hosts, IGoodGame, Services, Shell, PlayerFolders, PlayerBadge and Frames. Good.Family REQUIREMENTS, ARCHITECTURE, CLIENT-CONTRACT, PLAYTIME, STATUS, actual Session/Contracts.cs, FamilyClient, package props. GoodPixel global.json, central package props and app project. Existing source signatures beat design prose.
 

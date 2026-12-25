@@ -59,7 +59,8 @@ def compose(capture, headline):
     scale = min((width - 2 * round(108 * k)) / width, (last - first) / height)
     size = (round(width * scale), round(height * scale))
     picture = capture.resize(size, Image.Resampling.LANCZOS)
-    radius = round(48 * k)
+    # An iPad has its clock close to the corner, which a large radius would cut off.
+    radius = round((48 if height > 2 * width else 14) * k)
     mask = Image.new("L", (size[0] * 2, size[1] * 2))
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, size[0] * 2 - 1, size[1] * 2 - 1), radius * 2, fill=255)
     x, y = (width - size[0]) // 2, round(first + (last - first - size[1]) / 2)
