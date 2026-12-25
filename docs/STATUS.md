@@ -14,8 +14,7 @@ The complete version 1 is implemented and runs on Windows and Android. **It is n
 Windows 11, .NET SDK 11.0.101, MAUI 11.0.20, SkiaSharp 4.159.0.
 - `dotnet test`: 268 tests, 0 failed; 2 are opt-in (writing saves, drawing pictures) and were each also run and passed or inspected. They cover all 25 generator vectors, all 50 starter proofs, seeds for all 25 combinations, random legal play, hints, saves with injected faults, unsafe ZIP and JSON input, separate players, blocking, time running out during a move, and moving saves to Good Family.
 - 14 saves written by the C# code pass the Python reference (`tools/check_states.py`). Python app tests, content validator (50 puzzles, 6 packs) and content tests pass.
-- CI: tests on Ubuntu and Windows, the Android release build and the Windows release build are green. The iOS simulator job waited for a hosted Mac and had no result when this was written.
-- The iOS target compiles on Windows without errors. This does not link or run it.
+- CI run 51709629126: tests on Ubuntu and Windows, the Android and Windows release builds and the iOS simulator build are all green. The iOS app was built, not started.
 
 ## Seen in the running app
 **Android 17 emulator image (Medium Phone, x86-64, headless), debug and release builds**
