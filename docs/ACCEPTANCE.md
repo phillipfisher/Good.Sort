@@ -1,6 +1,6 @@
 # Acceptance plan and evidence gates
 
-Handoff-only authoring tests are in tests/; actual C# app acceptance below is not yet run. Record tool versions, commands, test results, device/platform and exact gaps in STATUS.md. A UI demo/mock is not a working game.
+Results so far are in [STATUS.md](STATUS.md). Record tool versions, commands, test results, device/platform and exact gaps in STATUS.md. A UI demo/mock is not a working game.
 
 | Area | Mandatory test / pass criteria |
 |--|--|

@@ -153,7 +153,7 @@ public partial class PlayPage : AppPage
 
     private static string MovesText(int moves) => moves == 1 ? S.MovesOne : Text.Format(S.Moves, moves);
 
-    private static string Idle(GameSession session) => SortGame.Current.Settings.LittleHands ? string.Empty : session.MoveCount == 0 ? Text.RuleOf(session.Puzzle.Mode) : MovesText(session.MoveCount);
+    private static string Idle(GameSession session) => session.IsSolved || SortGame.Current.Settings.LittleHands ? string.Empty : session.MoveCount == 0 ? Text.RuleOf(session.Puzzle.Mode) : MovesText(session.MoveCount);
 
     private string Idle() => Game?.Shown.SessionOf(_mode) is { } session ? Idle(session) : string.Empty;
 

@@ -4,7 +4,9 @@
 
 A gentle, offline-first sorting puzzle collection for little hands and grown-up minds. Turn a jumble of colorful things into something satisfying. Pick a mode, play at your pace, stop whenever you like.
 
-This repository is a **complete design and implementation handoff**, not a runnable mobile game. The owner delegated in-game design choices. Claude Code will implement the app against these contracts; the Python tooling is solely the authoring/validation oracle.
+The game is implemented in C# with .NET MAUI and SkiaSharp and runs as a **development build**. It is not released: see [status](docs/STATUS.md) for what was tested and what is still open. The Python tooling only checks and stages content while building.
+
+<img src="docs/screenshots/modes.png" height="420" alt="The five modes"> <img src="docs/screenshots/shelf.png" height="420" alt="Shelf Sort with a selected apple"> <img src="docs/screenshots/mixed.png" height="420" alt="Mixed Sort">
 
 | Mode | What you're sorting |
 |---|---|
@@ -23,6 +25,18 @@ All five modes and Beginner, Easy, Medium, Hard, Expert are available without un
 3. [Product](docs/PRODUCT.md), [rules](docs/RULES.md), [UX](docs/UX.md)
 4. [Architecture](docs/ARCHITECTURE.md), [Family](docs/FAMILY.md), [formats](docs/FORMATS.md), [save/recovery](docs/SAVES.md), [generation/solver](docs/GENERATION.md)
 5. [Implementation phases](docs/IMPLEMENTATION.md), [acceptance](docs/ACCEPTANCE.md), [references](docs/REFERENCES.md), [status](docs/STATUS.md), [decisions](docs/DECISIONS.md), [privacy and release](docs/RELEASE.md)
+
+## Code
+
+| Project | Content |
+|---|---|
+| `src/Good.Sort.Core` | Rules, generator, hints, sessions, progress. No dependencies. |
+| `src/Good.Sort.Storage` | Strict JSON and ZIP reading, content, crash-safe saves |
+| `src/Good.Sort.Host` | Opening, closing and moving saves with Good Family |
+| `src/Good.Sort.Rendering` | Board layout, input and drawing with SkiaSharp |
+| `src/Good.Sort.App` | The MAUI app |
+
+How to build and test: [docs/BUILD.md](docs/BUILD.md).
 
 ## Real content and tooling
 
