@@ -1,0 +1,20 @@
+{
+  "appId": null,
+  "bundleId": "com.phillipfisher.goodsort",
+  "platform": "IOS",
+  "version": "1.0.0",
+  "locale": "en-US",
+  "copyright": "2026 Phillip Fisher",
+  "versionMetadata": {
+    "promotionalText": "A little order feels good. Sort beads, toys, shapes and colors at your own pace. No ads, no purchases, no pressure.",
+    "description": "Make a little room for calm with Good Sort, a collection of playful sorting puzzles for the whole family.\n\nFIVE WAYS TO SORT\n• Color Sort: move bright beads into matching stacks.\n• Shelf Sort: tidy up cute everyday objects.\n• Shape Sort: fit shapes into their matching outlines.\n• Liquid Sort: pour matching colors into jars.\n• Mixed Sort: think through color and shape goals.\n\nAT YOUR OWN PACE\n• Five difficulty levels, all open from the start.\n• 50 starter puzzles, and new ones made on your device whenever you like.\n• Free hints, undo and redo.\n• No timers, lives or streaks.\n• Your puzzle is saved after every move.\n\nMADE FOR LITTLE HANDS AND GROWN-UP MINDS\n• The Little Hands setting makes pieces bigger and uses fewer words.\n• Every color also has its own symbol.\n• Light and dark appearance.\n\nCOMPLETELY FREE\n• No ads, no in-app purchases, no subscriptions.\n• No account, no tracking.\n• Plays offline.\n\nGood games. No ads. No strings attached.",
+    "keywords": "puzzle,color,shape,shelf,liquid,beads,logic,relaxing,family,offline,calm,match,tidy,jar,brain",
+    "supportUrl": "https://phillipfisher.github.io/Good.Games.Website/support/",
+    "marketingUrl": "https://phillipfisher.github.io/Good.Games.Website/games/good-sort/"
+  },
+  "appMetadata": {
+    "name": "Good Sort: Ad-Free Puzzles",
+    "subtitle": "Relaxing sorting games",
+    "privacyPolicyUrl": "https://phillipfisher.github.io/Good.Games.Website/privacy/#good-sort"
+  }
+}

@@ -12,8 +12,9 @@
     <MauiEnableXamlCBindingWithSourceCompilation>true</MauiEnableXamlCBindingWithSourceCompilation>
 
     <ApplicationTitle>Good Sort</ApplicationTitle>
-    <!-- A development ID on purpose. The owner registers and sets the shipping ID; see docs/BUILD.md. -->
+    <!-- A development ID on purpose, except on iOS, where the app is registered; see docs/BUILD.md. -->
     <ApplicationId>com.example.goodsort.dev</ApplicationId>
+    <ApplicationId Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">com.phillipfisher.goodsort</ApplicationId>
     <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>
     <Version>$(ApplicationDisplayVersion)</Version>
@@ -87,7 +88,7 @@
   <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
     <CodesignEntitlements>Platforms\iOS\Entitlements.plist</CodesignEntitlements>
   </PropertyGroup>
-  <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios' and '$(Configuration)' == 'Debug' and !$(RuntimeIdentifier.StartsWith('ios-'))">
+  <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios' and !$(RuntimeIdentifier.StartsWith('ios-'))">
     <CodesignKey>-</CodesignKey>
     <CodesignRequireProvisioningProfile>false</CodesignRequireProvisioningProfile>
   </PropertyGroup>

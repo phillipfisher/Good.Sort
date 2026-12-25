@@ -10,4 +10,4 @@ Needs the .NET SDK from `global.json`, the MAUI workloads (`dotnet workload inst
    - Android: `dotnet publish src/Good.Sort.App -c Release -f net11.0-android`
    - iOS (needs a Mac): `dotnet build src/Good.Sort.App -f net11.0-ios -p:RuntimeIdentifier=iossimulator-arm64`
 
-The application ID `com.example.goodsort.dev`, the striped icon and the debug signing are for development only. A Windows debug build uses the folder in `GOODFAMILY_TEST_STORE` instead of the real Good Family data. Its game saves still go to the normal local folder.
+iOS uses the bundle ID `com.phillipfisher.goodsort`. The application ID `com.example.goodsort.dev` of the other systems, the striped icon and the debug signing are for development only. TestFlight, screenshots and the store listing: [APPLE-RELEASE.md](APPLE-RELEASE.md). A Windows debug build uses the folder in `GOODFAMILY_TEST_STORE` instead of the real Good Family data. Its game saves still go to the normal local folder.

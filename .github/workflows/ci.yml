@@ -41,6 +41,9 @@ jobs:
         env:
           GOOD_SORT_STATE_OUTPUT: ${{ github.workspace }}/artifacts/states
       - run: python tools/check_states.py artifacts/states
+      - run: python -m unittest discover -s .github/scripts/good-games/tests
+        env:
+          PYTHONUTF8: 1
 
   android:
     name: Android release build
