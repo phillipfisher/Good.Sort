@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Everything between Good.Family and the saves, without any platform or page, so that it is tested with the real client. -->
+  <PropertyGroup>
+    <TargetFramework>$(GoodSortLibTfm)</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Good.Frame" />
+    <ProjectReference Include="..\Good.Sort.Core\Good.Sort.Core.csproj" />
+    <ProjectReference Include="..\Good.Sort.Storage\Good.Sort.Storage.csproj" />
+  </ItemGroup>
+</Project>

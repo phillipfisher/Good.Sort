@@ -7,10 +7,12 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="xunit.v3" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" />
     <Using Include="Xunit" />
     <ProjectReference Include="..\..\src\Good.Sort.Core\Good.Sort.Core.csproj" />
     <ProjectReference Include="..\..\src\Good.Sort.Storage\Good.Sort.Storage.csproj" />
+    <ProjectReference Include="..\..\src\Good.Sort.Host\Good.Sort.Host.csproj" />
     <ProjectReference Include="..\..\src\Good.Sort.Rendering\Good.Sort.Rendering.csproj" />
   </ItemGroup>
 </Project>
