@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/phillipfisher/Good.Sort.Content",
+  "commit": "6021b00d368e636a8d35e92f3d41011f2d76952c",
+  "sha256": {
+    "content/catalog.json": "c0f0cd28811303aa903ac770aed8eb9658a97e2846627e61c7f98237977b8d13",
+    "design/sprites/sprites.json": "95b06501d059737c6c43b034395cd1d6674f6b10178875b788397ad0f41d9c9b",
+    "design/frames/frames.json": "443459645c61e5d7bae9e0da819ad5e0716bd8270006a93d43441662574206f6"
+  }
+}

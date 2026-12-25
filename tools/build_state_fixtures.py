@@ -1,7 +1,7 @@
 """Only synthetic profile/attempt IDs. Create state and cross-language vectors."""
 import copy, json, uuid
-from content import *
-FIX=ROOT/'tests'/'fixtures'
+from state_contract import *
+FIX=APP_ROOT/'tests'/'fixtures'
 def save(name,x): (FIX/name).write_bytes(canonical(x))
 def initial():
     return {'schemaVersion':1,'profileId':'00000000-0000-4000-8000-000000000001','revision':0,
@@ -25,11 +25,4 @@ def main():
     bad=copy.deepcopy(s);bad['frames']['equipped']='tidy-trails';save('invalid-unearned-frame.json',bad)
     bad=copy.deepcopy(a);bad['sessions']['color']['cursor']=99;save('invalid-history.json',bad)
     bad=copy.deepcopy(s);bad['progress']['authored']=[];save('invalid-missing-receipt.json',bad)
-    for m in MODES:
-        for d in DIFF:
-            save(f'generator-{m}-{d}.json',generate(m,d,123456789))
-    write_zip(FIX/'invalid-traversal.goodsort',{'manifest.json':b'{}','../escape.json':b'{}'})
-    with zipfile.ZipFile(CONTENT/'starter-color.goodsort') as z:entries={n:z.read(n) for n in z.namelist()}
-    n=next(n for n in entries if n.startswith('puzzles/'));entries[n]+=b' '
-    write_zip(FIX/'invalid-digest.goodsort',entries)
 if __name__=='__main__':main()

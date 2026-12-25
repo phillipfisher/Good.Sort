@@ -14,7 +14,7 @@ This repository is a **complete design and implementation handoff**, not a runna
 | Liquid Sort | Pour whole matching runs into jars |
 | Mixed Sort | Find the right combination of color and shape goals |
 
-All five modes and Beginner, Easy, Medium, Hard, Expert are available without unlocks. Fifty actual bundled starter puzzles, a reusable Toy Box theme, original shelf art, three frame rewards and reproducible generated puzzles are supplied. No ads, purchase, timers, streaks, lives, internet requirements, tracking or professional tools.
+All five modes and Beginner, Easy, Medium, Hard, Expert are available without unlocks. Fifty actual starter puzzles, a reusable Toy Box theme, original shelf art, three frame rewards and reproducible generated puzzles are supplied by the dedicated Good.Sort.Content repository and bundled at build time. No ads, purchase, timers, streaks, lives, internet requirements, tracking or professional tools.
 
 ## Start here
 
@@ -26,18 +26,13 @@ All five modes and Beginner, Easy, Medium, Hard, Expert are available without un
 
 ## Real content and tooling
 
-- [content/](content/README.md): five `.goodsort` packages, one `.goodsorttheme`, catalog, editable theme source.
-- [schemas/](schemas/README.md): normative JSON Schema 2020-12 for all serialized JSON contracts, plus semantic checks.
-- [tests/fixtures/](tests/fixtures/README.md): 25 generator golden vectors, three synthetic state examples, five intentionally invalid data/archive samples.
-- [design/](design/README.md): original sprites, frames, art preview, exact puzzle previews, upstream candidate icon.
+- [Good.Sort.Content](https://github.com/phillipfisher/Good.Sort.Content): authoritative five `.goodsort` packages, one `.goodsorttheme`, catalog, schema/authoring tools, 25 generator vectors, original sprites/frames and proof previews.
+- [content/](content/README.md): pinned build-time content acquisition and staging (no runtime download).
+- [schemas/](schemas/README.md): app-owned player-state schema, references to pinned Content schemas.
+- [tests/fixtures/](tests/fixtures/README.md): three valid synthetic save examples and three intentionally invalid state examples.
+- [design/](design/README.md): upstream candidate app icon and routing to Content art.
 - [appstore/LISTING.md](appstore/LISTING.md): candidate metadata only.
 
-From repo root, Python 3.11+:
-```sh
-python -m pip install -r tools/requirements.txt
-python tools/content.py
-python -m unittest discover -s tests -v
-```
-Rebuild authoring outputs via content README. Do not use Python as a runtime dependency.
+Follow [content/README.md](content/README.md) to acquire the locked Content commit, validate/stage its immutable data, and then run the app-state tests. Good.Sort.Content owns content generation. Do not use Python or Git as a runtime dependency.
 
 License: preserve the existing repository LICENSE. No store or package publication is authorized by this handoff.

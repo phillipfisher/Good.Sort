@@ -11,13 +11,15 @@ src/Good.Sort.Rendering/  # net11.0 Skia render primitives, geometry, board layo
 src/Good.Sort.App/        # MAUI pages, bindings, accessibility views, Good.Frame, platform lifecycle
 tests/Good.Sort.Tests/    # portable xUnit v3 rules/generator/persistence/contracts/renderer tests
 tests/fixtures/           # actual golden data, negative samples
-content/                  # immutable resource inputs; copy to Resources/Raw at build
-design/                   # authored and generated assets, exact references, previews
+eng/content.lock.json     # immutable Good.Sort.Content source revision and manifest hash lock
+content/                  # instructions for build-time staging (not duplicate packs)
+obj/good-sort-content/    # transient verified resources; embed at Resources/Raw/GoodSortContent
+design/                   # app icon and references to Content artwork/previews
 packages/                 # verified compatible local nupkgs if upstream unpublished
 eng/                      # portable build/pack validation helpers as needed
 ```
 
-Dependencies acyclic: Core independent; Storage -> Core; Rendering -> Core; App -> all plus Good.Frame; tests reference portable projects. No app dependency in core, no gameplay in Family. Use central version props and exact NuGet package versions. Don't build distributed packages from sibling local paths. For content parsing System.Text.Json strict DTOs with required members, reject duplicate fields & unknowns, numeric/string/array limits and semantic validation; optionally offline schema validator approved compatible. Never accept silent defaults in malformed player state. No external services or DB.
+Dependencies acyclic: Core independent; Storage -> Core; Rendering -> Core; App -> all plus Good.Frame; tests reference portable projects. No app dependency in core, no gameplay in Family. Use central version props and exact NuGet package versions. Don't build distributed packages from sibling local paths. For content parsing System.Text.Json strict DTOs with required members, reject duplicate fields & unknowns, numeric/string/array limits and semantic validation; optionally offline schema validator approved compatible. Never accept silent defaults in malformed player state. No external services or DB. Content repo is a developer/CI source only: exact commit lock, reproducible stage via tools/content_source.py, static assets in packaged app; no Git/Python/network at runtime.
 
 UI owns active immutable board revision, session generation token, selection and commands, dispatches one pending committing transaction at a time. Core computes proposed next model or no-op; Storage writes snapshot safely; only after durable acknowledgement activate new model, history, receipt, frame eligibility and UI completion. Logic can render brief pending animation from immutable proposal but can't start next command until commit. Clear selection/cancel on pointer cancel, background, resize, blocked, new session, or obsolete revision. Model remains if save fails for retry. Hint worker and generator bounded and cancelable, immutable snapshots only; results discarded if same player/attempt/board revision no longer active. A generator's data only committed with new session and nextSeed. No long UI freezes; asynchronous Zip read, parsing and proof checking, state writer worker. Use bounded one-writer queue, no older revision replacing newer.
 

@@ -1,6 +1,6 @@
 # UX and original visual language
 
-A calm **Toy Box** workspace, distinct from Good Pixel or any existing sorting product. Warm paper, rounded white/slate trays, navy ink, teal accents, subtle shadows, large bright toys. Dark theme uses deep slate, not black neon. Theme tokens in the real theme file; color cues are paired with persistent symbols, strong outlines or silhouette. Use system sans-serif, highly legible text, safe areas and native shell controls. Original shelf sprites and avatar frames are supplied; see design/README.md. Icon is a candidate for approval, not a shipping guarantee.
+A calm **Toy Box** workspace, distinct from Good Pixel or any existing sorting product. Warm paper, rounded white/slate trays, navy ink, teal accents, subtle shadows, large bright toys. Dark theme uses deep slate, not black neon. Theme tokens in the pinned Good.Sort.Content theme file; color cues are paired with persistent symbols, strong outlines or silhouette. Use system sans-serif, highly legible text, safe areas and native shell controls. Original shelf sprites and avatar frames are supplied in Good.Sort.Content; see design/README.md and content/README.md. Icon is a candidate for approval, not a shipping guarantee.
 
 ## Screens and navigation
 
