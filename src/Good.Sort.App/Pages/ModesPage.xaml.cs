@@ -21,7 +21,8 @@ public partial class ModesPage : AppPage
             name.SetDynamicResource(StyleProperty, "Heading");
             var rule = new Label { Text = Text.RuleOf(mode), HorizontalTextAlignment = TextAlignment.Center };
             rule.SetDynamicResource(StyleProperty, "Note");
-            var button = new Button { BackgroundColor = Colors.Transparent, CornerRadius = 18, AutomationId = "mode-" + Names.Of(mode) };
+            var button = new Button { AutomationId = "mode-" + Names.Of(mode) };
+            button.SetDynamicResource(StyleProperty, "Cover");
             SemanticProperties.SetDescription(button, $"{Text.Of(mode)}. {Text.RuleOf(mode)}");
             button.Clicked += async (_, _) => await OpenAsync(new PuzzlesPage(mode));
             var text = new VerticalStackLayout { Spacing = 8, Children = { picture, name, rule }, InputTransparent = true };

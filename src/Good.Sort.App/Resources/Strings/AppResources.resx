@@ -31,7 +31,7 @@
   <data name="ModeUnavailable" xml:space="preserve"><value>This game cannot be played because its files are damaged. Installing Good Sort again repairs it.</value></data>
   <data name="Solved" xml:space="preserve"><value>solved</value></data>
   <data name="BestMoves" xml:space="preserve"><value>Sorted in {0} moves</value></data>
-  <data name="NotYet" xml:space="preserve"><value>Ready to sort</value></data>
+  <data name="NotYet" xml:space="preserve"><value>New</value></data>
   <data name="Creating" xml:space="preserve"><value>Making a new puzzle…</value></data>
   <data name="PuzzleStarter" xml:space="preserve"><value>{0} {1}</value></data>
   <data name="PuzzleGenerated" xml:space="preserve"><value>{0}, new puzzle {1}</value></data>

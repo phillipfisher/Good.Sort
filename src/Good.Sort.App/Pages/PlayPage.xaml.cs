@@ -122,7 +122,7 @@ public partial class PlayPage : AppPage
         }
 
         Tools.ColumnDefinitions = beside ? [new(GridLength.Star), new(GridLength.Star)] : [new(GridLength.Star), new(GridLength.Star), new(GridLength.Star), new(GridLength.Star)];
-        Tools.RowDefinitions = beside ? [new(new GridLength(64)), new(new GridLength(64))] : [new(new GridLength(60))];
+        Tools.RowDefinitions = beside ? [new(GridLength.Auto), new(GridLength.Auto)] : [new(GridLength.Auto)];
         Tools.RowSpacing = 8;
         var buttons = (View[])[UndoButton, RedoButton, HintButton, RestartButton];
         for (var i = 0; i < buttons.Length; i++)

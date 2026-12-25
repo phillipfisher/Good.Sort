@@ -22,16 +22,19 @@ public partial class PuzzlesPage : AppPage
         TitleLabel.Text = Text.Of(mode);
         RuleLabel.Text = Text.RuleOf(mode);
         _difficulty = Game?.State.SessionOf(mode)?.Puzzle.Difficulty ?? Difficulty.Beginner;
+        var columns = TextScale.Current > 1.3 ? 2 : 3;
+        Tiers.ColumnDefinitions = [.. Enumerable.Range(0, columns).Select(_ => new ColumnDefinition(GridLength.Star))];
         foreach (var difficulty in Names.Difficulties)
         {
-            var button = new Button { Text = Text.Of(difficulty), Margin = new Thickness(0, 0, 8, 8), FontSize = 16, AutomationId = "tier-" + Names.Of(difficulty) };
+            var button = new Button { Text = Text.Of(difficulty), Padding = new Thickness(4, 8), FontSize = 16, LineBreakMode = LineBreakMode.NoWrap, AutomationId = "tier-" + Names.Of(difficulty) };
             button.Clicked += (_, _) =>
             {
                 _difficulty = difficulty;
                 Refresh();
             };
             _tiers.Add(button);
-            Tiers.Add(button);
+            // Equal cells: a button does not measure itself again when only its style changes.
+            Tiers.Add(button, (_tiers.Count - 1) % columns, (_tiers.Count - 1) / columns);
         }
     }
 
@@ -99,7 +102,8 @@ public partial class PuzzlesPage : AppPage
             note.Text = "✓";
         }
 
-        var button = new Button { BackgroundColor = Colors.Transparent, CornerRadius = 18, AutomationId = puzzle.Id };
+        var button = new Button { AutomationId = puzzle.Id };
+        button.SetDynamicResource(StyleProperty, "Cover");
         SemanticProperties.SetDescription(button, $"{Text.NameOf(puzzle)}, {(receipt is null ? result : $"{S.Solved}, {result}")}");
         button.Clicked += async (_, _) =>
         {

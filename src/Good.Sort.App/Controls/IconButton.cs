@@ -22,7 +22,7 @@ public sealed class IconButton : Grid
     public static readonly BindableProperty IsCompactProperty = BindableProperty.Create(nameof(IsCompact), typeof(bool), typeof(IconButton), false, propertyChanged: (b, _, _) => ((IconButton)b).Update());
 
     private readonly IconCanvas _icon = new() { WidthRequest = 26, HeightRequest = 26, HorizontalOptions = LayoutOptions.Center };
-    private readonly Label _label = new() { FontSize = 13, HorizontalOptions = LayoutOptions.Center, LineBreakMode = LineBreakMode.NoWrap, InputTransparent = true };
+    private readonly Label _label = new() { FontSize = 13, HorizontalOptions = LayoutOptions.Center, HorizontalTextAlignment = TextAlignment.Center, LineBreakMode = LineBreakMode.WordWrap, InputTransparent = true };
     private readonly Button _button = new() { Padding = 0 };
 
     public IconButton()
@@ -32,7 +32,7 @@ public sealed class IconButton : Grid
         _button.SetDynamicResource(StyleProperty, "Secondary");
         AutomationProperties.SetIsInAccessibleTree(_label, false);
         Add(_button);
-        Add(new VerticalStackLayout { Spacing = 1, VerticalOptions = LayoutOptions.Center, InputTransparent = true, Children = { _icon, _label } });
+        Add(new VerticalStackLayout { Spacing = 1, Margin = new Thickness(2, 6), VerticalOptions = LayoutOptions.Center, InputTransparent = true, Children = { _icon, _label } });
         _button.Clicked += (_, _) => Clicked?.Invoke(this, EventArgs.Empty);
         PropertyChanged += (_, e) =>
         {
@@ -75,6 +75,11 @@ public sealed class IconButton : Grid
     {
         _label.Text = Text;
         _label.IsVisible = !IsCompact;
+        if (IsCompact)
+        {
+            VerticalOptions = LayoutOptions.Center;
+        }
+
         SemanticProperties.SetDescription(_button, Text);
     }
 
