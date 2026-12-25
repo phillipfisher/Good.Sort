@@ -130,6 +130,14 @@ class ListingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "already in progress"):
             run(api, config(), True)
 
+    def test_the_first_version_of_apple_is_renamed(self):
+        api = FakeApple(versions=(("1.0", "PREPARE_FOR_SUBMISSION"),))
+        self.assertIn('Apple: "1.0"', run(api, config(), False))
+        self.assertEqual([], api.writes)
+        run(api, config(), True)
+        self.assertEqual({"PATCH"}, {w[0] for w in api.writes})
+        self.assertEqual("1.0.0", api.items["/v1/appStoreVersions/v0"]["attributes"]["versionString"])
+
     def test_bad_listings_are_refused(self):
         for section, name, value in (("versionMetadata", "description", "x" * 4001), ("versionMetadata", "supportUrl", "http://example.com"),
                                      ("versionMetadata", "price", "1"), ("appMetadata", "name", "x" * 31), ("versionMetadata", "keywords", "a, b")):

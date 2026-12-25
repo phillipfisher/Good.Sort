@@ -173,17 +173,27 @@ def find_app(api, config):
     return app
 
 
+def version_key(value):
+    """1.0 and 1.0.0 are the same version. App Store Connect names the first one 1.0."""
+    parts = tuple(map(int, value.split(".")))
+    return parts + (0,) * (3 - len(parts))
+
+
+def same_version(api, app, config):
+    return [v for v in api.list(f"/v1/apps/{app['id']}/appStoreVersions", **{"filter[platform]": "IOS"})
+            if v["attributes"]["platform"] == "IOS" and version_key(v["attributes"]["versionString"]) == version_key(config["version"])]
+
+
 def ensure_version(api, config, app, apply):
     root = "/v1/apps/" + app["id"]
     versions = api.list(root + "/appStoreVersions", **{"filter[platform]": "IOS"})
     versions = [v for v in versions if v["attributes"]["platform"] == "IOS"]
     target = config["version"]
-    if any(v["attributes"]["versionString"] == target for v in versions):
+    for v in versions:
+        print(f"Apple has version {v['attributes']['versionString']}: {state(v)}")
+    if any(version_key(v["attributes"]["versionString"]) == version_key(target) for v in versions):
         return True
-    def version_key(value):
-        parts = tuple(map(int, value.split(".")))
-        return parts + (0,) * (3 - len(parts))
-    if any(version_key(v["attributes"]["versionString"]) >= version_key(target) for v in versions):
+    if any(version_key(v["attributes"]["versionString"]) > version_key(target) for v in versions):
         raise ValueError("Requested missing version is not newer than existing versions")
     if any(state(v) in EDITABLE or state(v) in {"WAITING_FOR_REVIEW", "IN_REVIEW", "PENDING_DEVELOPER_RELEASE", "PENDING_APPLE_RELEASE", "PROCESSING_FOR_APP_STORE", "WAITING_FOR_EXPORT_COMPLIANCE"} for v in versions):
         raise ValueError("Another iOS version is already in progress; no version created")
@@ -201,10 +211,7 @@ def ensure_version(api, config, app, apply):
 
 def plan(api, config, app):
     root = "/v1/apps/" + app["id"]
-    version = exactly_one([v for v in api.list(root + "/appStoreVersions",
-                                              **{"filter[platform]": "IOS", "filter[versionString]": config["version"]})
-                           if v["attributes"]["platform"] == "IOS" and v["attributes"]["versionString"] == config["version"]],
-                          "matching iOS version")
+    version = exactly_one(same_version(api, app, config), "matching iOS version")
     if state(version) not in EDITABLE:
         raise ValueError(f"Version is not editable ({state(version)}). No changes made.")
     locale = config["locale"]
@@ -215,7 +222,7 @@ def plan(api, config, app):
                             if x["attributes"]["locale"] == locale], "app info localization")
     result = []
     for item, desired, allowed_type in ((loc, config["versionMetadata"], "appStoreVersionLocalizations"),
-                                          (version, {"copyright": config["copyright"]}, "appStoreVersions"),
+                                          (version, {"copyright": config["copyright"], "versionString": config["version"]}, "appStoreVersions"),
                                           (info_loc, config["appMetadata"], "appInfoLocalizations")):
         if item["type"] != allowed_type:
             raise ValueError("Unexpected resource type")

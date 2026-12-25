@@ -69,9 +69,9 @@ def payload(kind, attrs, relationships=None, identifier=None):
 def preflight(api, config):
     if config["appId"] is None:
         raise ValueError("The app ID is not recorded yet")
-    root = "/v1/apps/" + listing.find_app(api, config)["id"]
-    v = listing.exactly_one([v for v in api.list(root + "/appStoreVersions", **{"filter[platform]":"IOS","filter[versionString]":config["version"]})
-                             if v["attributes"]["platform"] == "IOS" and v["attributes"]["versionString"] == config["version"]], "iOS version")
+    app = listing.find_app(api, config)
+    root = "/v1/apps/" + app["id"]
+    v = listing.exactly_one(listing.same_version(api, app, config), "iOS version")
     if listing.state(v) not in listing.EDITABLE:
         raise ValueError("App version is not editable")
     loc = listing.exactly_one([x for x in api.list(listing.resource_path(v) + "/appStoreVersionLocalizations")
