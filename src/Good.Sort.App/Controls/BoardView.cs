@@ -82,24 +82,31 @@ public sealed class BoardView : Grid
         }
     }
 
-    /// <summary>Buttons are reused in order, so the focus stays where it was after a move.</summary>
+    /// <summary>
+    /// Every place keeps its own button and name for as long as it exists, in reading order. So the focus stays where it was
+    /// after a move.
+    /// </summary>
     private void UpdateButtons()
     {
         var nodes = Scene.Nodes();
-        while (_buttons.Count > nodes.Count)
+        var ids = nodes.Select(n => IdOf(n.Spot)).ToList();
+        for (var i = _buttons.Count - 1; i >= 0; i--)
         {
-            _buttons.RemoveAt(_buttons.Count - 1);
+            if (!ids.Contains(((Button)_buttons[i]).AutomationId))
+            {
+                _buttons.RemoveAt(i);
+            }
         }
 
         for (var i = 0; i < nodes.Count; i++)
         {
-            if (i == _buttons.Count)
+            if (i == _buttons.Count || ((Button)_buttons[i]).AutomationId != ids[i])
             {
-                var created = new Button { BackgroundColor = Colors.Transparent, BorderWidth = 0, Padding = 0, MinimumHeightRequest = 0, MinimumWidthRequest = 0, AutomationId = $"board-{i}" };
+                var created = new Button { BackgroundColor = Colors.Transparent, BorderWidth = 0, Padding = 0, MinimumHeightRequest = 0, MinimumWidthRequest = 0, AutomationId = ids[i] };
                 created.Clicked += (_, _) => Choose((BoardSpot)created.CommandParameter);
                 created.Focused += (_, _) => SetFocus((BoardSpot)created.CommandParameter);
                 created.Unfocused += (_, _) => SetFocus(null);
-                _buttons.Add(created);
+                _buttons.Insert(i, created);
             }
 
             var (button, node) = ((Button)_buttons[i], nodes[i]);
@@ -122,6 +129,9 @@ public sealed class BoardView : Grid
             }
         }
     }
+
+    /// <summary>In stacks only the top moves, so the container stands for it.</summary>
+    private string IdOf(BoardSpot spot) => spot.Index < 0 || !Scene.Rules!.AnyItemMoves ? $"container-{spot.Container}" : $"item-{spot.Container}-{spot.Index}";
 
     private void SetFocus(BoardSpot? spot)
     {

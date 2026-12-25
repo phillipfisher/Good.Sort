@@ -2,7 +2,7 @@
 <Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Good.Sort.App.App">
-    <!-- The colors are the Toy Box theme of Good.Sort.Content. AppTests compares them. -->
+    <!-- The colors are the Toy Box theme of Good.Sort.Content. AppColorTests compares them. -->
     <Application.Resources>
         <ResourceDictionary>
             <Color x:Key="SurfaceLight">#F6F2E9</Color><Color x:Key="SurfaceDark">#14202D</Color>
@@ -14,7 +14,27 @@
             <Color x:Key="OnAccentLight">#FFFFFF</Color><Color x:Key="OnAccentDark">#14202D</Color>
             <Color x:Key="SuccessLight">#216A45</Color><Color x:Key="SuccessDark">#A2E7B8</Color>
 
-            <Style TargetType="Label">
+            <Style TargetType="Switch">
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal" />
+                        <VisualState x:Name="On">
+                            <VisualState.Setters>
+                                <Setter Property="OnColor" Value="{AppThemeBinding Light={StaticResource AccentLight}, Dark={StaticResource AccentDark}}" />
+                                <Setter Property="ThumbColor" Value="{AppThemeBinding Light=White, Dark={StaticResource OnAccentDark}}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Off">
+                            <VisualState.Setters>
+                                <Setter Property="ThumbColor" Value="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+        <Style TargetType="Label">
                 <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource InkLight}, Dark={StaticResource InkDark}}" />
                 <Setter Property="FontSize" Value="16" />
                 <Setter Property="LineBreakMode" Value="WordWrap" />

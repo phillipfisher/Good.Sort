@@ -15,7 +15,6 @@ public partial class PlayPage : AppPage
     private (Move Move, bool Backwards)? _movement;
     private CancellationTokenSource _work = new();
     private bool _isWorking;
-    private bool _helped;
     private bool? _beside;
 
     public PlayPage(SortMode mode)
@@ -81,9 +80,8 @@ public partial class PlayPage : AppPage
         }
 
         base.OnAppearing();
-        if (_firstVisit && !_helped)
+        if (_firstVisit && Host.Helped.Add(_mode))
         {
-            _helped = true;
             await HelpAsync(_mode);
         }
     }

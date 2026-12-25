@@ -38,6 +38,9 @@ public sealed class SortGame : PlayerHost, IGoodGame
     /// <summary>True once after a damaged save was replaced by its backup.</summary>
     public bool HasRecoveryNotice { get; set; }
 
+    /// <summary>The games whose first help this player saw since the profile was opened. Not saved: a finished puzzle ends it for good.</summary>
+    public HashSet<SortMode> Helped { get; } = [];
+
     public override async Task LoadAsync(ProfileSummary profile, CancellationToken cancellationToken)
     {
         // Checks and decodes the content once, off the UI thread, before the menu appears.
@@ -52,6 +55,7 @@ public sealed class SortGame : PlayerHost, IGoodGame
         }
 
         await base.LoadAsync(profile, cancellationToken);
+        Helped.Clear();
         HasRecoveryNotice = Game?.Kind == LoadKind.Recovered;
     }
 
@@ -66,19 +70,27 @@ public sealed class SortGame : PlayerHost, IGoodGame
     /// <summary>A light tap for something that worked. Follows the player's choice and the system's settings.</summary>
     public void Feel(bool strong = false)
     {
-        if (!Settings.Haptics || !HapticFeedback.Default.IsSupported)
+        if (!Settings.Haptics)
         {
             return;
         }
 
+#if ANDROID
+        // Through the window: this follows the system's touch feedback setting and, unlike MAUI's API, needs no permission.
+        Platform.CurrentActivity?.Window?.DecorView.PerformHapticFeedback(strong ? Android.Views.FeedbackConstants.LongPress : Android.Views.FeedbackConstants.KeyboardTap);
+#else
         try
         {
-            HapticFeedback.Default.Perform(strong ? HapticFeedbackType.LongPress : HapticFeedbackType.Click);
+            if (HapticFeedback.Default.IsSupported)
+            {
+                HapticFeedback.Default.Perform(strong ? HapticFeedbackType.LongPress : HapticFeedbackType.Click);
+            }
         }
         catch (FeatureNotSupportedException)
         {
             // Never a reason to interrupt play.
         }
+#endif
     }
 
     protected override string? Describe(int solved) => solved switch
