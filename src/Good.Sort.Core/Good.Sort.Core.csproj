@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(GoodSortLibTfm)</TargetFramework>
+    <!-- "Object" is the name of the attribute in the puzzle format. -->
+    <NoWarn>$(NoWarn);CA1720</NoWarn>
+  </PropertyGroup>
+</Project>

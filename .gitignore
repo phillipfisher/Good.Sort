@@ -430,3 +430,10 @@ FodyWeavers.xsd
 __pycache__/
 *.py[cod]
 .venv/
+
+# The verified Good.Frame and Good.Family builds are part of this repository
+!packages/*.nupkg
+
+# Local app data and pictures of test runs
+TestResults/
+artifacts/

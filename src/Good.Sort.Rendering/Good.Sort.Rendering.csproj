@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(GoodSortLibTfm)</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp" />
+    <ProjectReference Include="..\Good.Sort.Core\Good.Sort.Core.csproj" />
+    <ProjectReference Include="..\Good.Sort.Storage\Good.Sort.Storage.csproj" />
+  </ItemGroup>
+</Project>

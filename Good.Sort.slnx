@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Good.Sort.Core/Good.Sort.Core.csproj" />
+    <Project Path="src/Good.Sort.Storage/Good.Sort.Storage.csproj" />
+    <Project Path="src/Good.Sort.Rendering/Good.Sort.Rendering.csproj" />
+    <!-- Needs the MAUI workloads, so it is built on its own. See docs/BUILD.md. -->
+    <Project Path="src/Good.Sort.App/Good.Sort.App.csproj">
+      <Build Project="false" />
+    </Project>
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Good.Sort.Tests/Good.Sort.Tests.csproj" />
+  </Folder>
+</Solution>

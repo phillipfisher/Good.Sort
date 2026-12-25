@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(GoodSortLibTfm)</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Readers are named after the JSON types. -->
+    <NoWarn>$(NoWarn);CA1720</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Good.Sort.Core\Good.Sort.Core.csproj" />
+    <EmbeddedResource Include="..\..\eng\content.lock.json" LogicalName="content.lock.json" />
+  </ItemGroup>
+</Project>

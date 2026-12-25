@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.goodsort binary
+*.goodsorttheme binary
+*.nupkg binary
+*.png binary
