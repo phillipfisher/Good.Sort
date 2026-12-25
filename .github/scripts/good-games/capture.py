@@ -105,11 +105,14 @@ def open_puzzle(mode, tier):
     identifier = f"starter-{mode}-{tier}-01"
     tap("tier-" + tier)
     tap(identifier)
-    find("status")
-    # The first visit to a mode opens its help.
-    if find("sheet-yes", timeout=4, required=False):
-        tap("sheet-yes")
-    return PUZZLES[identifier]
+    # Two questions may cover the board and hide it from accessibility: whether to replace an unfinished puzzle,
+    # and the help on the first visit to a mode. The help opens a moment after the board.
+    for _ in range(4):
+        if find("sheet-yes", timeout=3, required=False):
+            tap("sheet-yes")
+        elif find("status", timeout=3, required=False):
+            return PUZZLES[identifier]
+    raise RuntimeError("The puzzle did not open: " + identifier)
 
 
 def play(puzzle, count=None, hold=False):
