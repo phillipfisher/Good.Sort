@@ -18,7 +18,7 @@ Windows 11, .NET SDK 11.0.101, MAUI 11.0.20, SkiaSharp 4.159.0.
 - The iOS target compiles on Windows without errors. This does not link or run it.
 
 ## Seen in the running app
-**Android 16 emulator image (Medium Phone, x86-64, headless), debug and release builds**
+**Android 17 emulator image (Medium Phone, x86-64, headless), debug and release builds**
 - Starter puzzles solved through the real UI in Shape, Shelf, Liquid and Mixed; Color, Shape and Mixed also opened at Expert or Medium.
 - Drag with a refused target and its reason, tap, put back, hint, undo, redo, replace question, first help, next puzzle.
 - First Sort frame offered once after the first puzzle, used and shown on the player badge. The next frame came with the third mode.
