@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://good-sort.invalid/schemas/puzzle.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 100
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "color",
+        "shelf",
+        "shape",
+        "liquid",
+        "mixed"
+      ]
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "beginner",
+        "easy",
+        "medium",
+        "hard",
+        "expert"
+      ]
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "authored",
+        "generated"
+      ]
+    },
+    "generatorVersion": {
+      "const": 1
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295
+    },
+    "themeId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 100
+    },
+    "themeRevision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "kinds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "maxLength": 100
+          },
+          "color": {
+            "type": "string",
+            "enum": [
+              "rose",
+              "amber",
+              "mint",
+              "sky",
+              "violet",
+              "orange",
+              "teal",
+              "navy",
+              "lime",
+              "plum"
+            ]
+          },
+          "shape": {
+            "type": "string",
+            "enum": [
+              "circle",
+              "square",
+              "triangle",
+              "diamond",
+              "star",
+              "heart",
+              "hexagon",
+              "crescent",
+              "cross",
+              "oval"
+            ]
+          },
+          "object": {
+            "type": "string",
+            "enum": [
+              "apple",
+              "pear",
+              "leaf",
+              "ball",
+              "book",
+              "cup",
+              "boat",
+              "kite",
+              "flower",
+              "shell"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "color",
+          "shape",
+          "object"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 20
+    },
+    "containers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "maxLength": 100
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "stack",
+              "source",
+              "target",
+              "buffer"
+            ]
+          },
+          "capacity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 80
+          },
+          "target": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "attribute": {
+                    "type": "string",
+                    "enum": [
+                      "color",
+                      "shape"
+                    ]
+                  },
+                  "value": {
+                    "type": "string",
+                    "enum": [
+                      "rose",
+                      "amber",
+                      "mint",
+                      "sky",
+                      "violet",
+                      "orange",
+                      "teal",
+                      "navy",
+                      "lime",
+                      "plum",
+                      "circle",
+                      "square",
+                      "triangle",
+                      "diamond",
+                      "star",
+                      "heart",
+                      "hexagon",
+                      "crescent",
+                      "cross",
+                      "oval"
+                    ]
+                  }
+                },
+                "required": [
+                  "attribute",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "maxLength": 100
+            },
+            "minItems": 0,
+            "maxItems": 80
+          }
+        },
+        "required": [
+          "id",
+          "role",
+          "capacity",
+          "target",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 16
+    },
+    "solution": {
+      "type": "array",
+      "items": {
+        "$ref": "move.schema.json"
+      },
+      "minItems": 1,
+      "maxItems": 4096
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "revision",
+    "mode",
+    "difficulty",
+    "label",
+    "origin",
+    "generatorVersion",
+    "seed",
+    "themeId",
+    "themeRevision",
+    "kinds",
+    "containers",
+    "solution"
+  ],
+  "additionalProperties": false
+}

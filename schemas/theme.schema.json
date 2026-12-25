@@ -1,0 +1,427 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://good-sort.invalid/schemas/theme.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 100
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "light": {
+      "type": "object",
+      "properties": {
+        "surface": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        },
+        "panel": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        },
+        "ink": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        },
+        "muted": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        },
+        "outline": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        },
+        "selection": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        },
+        "success": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        }
+      },
+      "required": [
+        "surface",
+        "panel",
+        "ink",
+        "muted",
+        "outline",
+        "accent",
+        "selection",
+        "success"
+      ],
+      "additionalProperties": false
+    },
+    "dark": {
+      "type": "object",
+      "properties": {
+        "surface": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        },
+        "panel": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        },
+        "ink": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        },
+        "muted": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        },
+        "outline": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        },
+        "selection": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        },
+        "success": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        }
+      },
+      "required": [
+        "surface",
+        "panel",
+        "ink",
+        "muted",
+        "outline",
+        "accent",
+        "selection",
+        "success"
+      ],
+      "additionalProperties": false
+    },
+    "colors": {
+      "type": "object",
+      "properties": {
+        "rose": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        },
+        "amber": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        },
+        "mint": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        },
+        "sky": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        },
+        "violet": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        },
+        "orange": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        },
+        "teal": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        },
+        "navy": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        },
+        "lime": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        },
+        "plum": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$"
+        }
+      },
+      "required": [
+        "rose",
+        "amber",
+        "mint",
+        "sky",
+        "violet",
+        "orange",
+        "teal",
+        "navy",
+        "lime",
+        "plum"
+      ],
+      "additionalProperties": false
+    },
+    "colorSymbols": {
+      "type": "object",
+      "properties": {
+        "rose": {
+          "type": "string",
+          "enum": [
+            "circle",
+            "square",
+            "triangle",
+            "diamond",
+            "star",
+            "heart",
+            "hexagon",
+            "crescent",
+            "cross",
+            "oval"
+          ]
+        },
+        "amber": {
+          "type": "string",
+          "enum": [
+            "circle",
+            "square",
+            "triangle",
+            "diamond",
+            "star",
+            "heart",
+            "hexagon",
+            "crescent",
+            "cross",
+            "oval"
+          ]
+        },
+        "mint": {
+          "type": "string",
+          "enum": [
+            "circle",
+            "square",
+            "triangle",
+            "diamond",
+            "star",
+            "heart",
+            "hexagon",
+            "crescent",
+            "cross",
+            "oval"
+          ]
+        },
+        "sky": {
+          "type": "string",
+          "enum": [
+            "circle",
+            "square",
+            "triangle",
+            "diamond",
+            "star",
+            "heart",
+            "hexagon",
+            "crescent",
+            "cross",
+            "oval"
+          ]
+        },
+        "violet": {
+          "type": "string",
+          "enum": [
+            "circle",
+            "square",
+            "triangle",
+            "diamond",
+            "star",
+            "heart",
+            "hexagon",
+            "crescent",
+            "cross",
+            "oval"
+          ]
+        },
+        "orange": {
+          "type": "string",
+          "enum": [
+            "circle",
+            "square",
+            "triangle",
+            "diamond",
+            "star",
+            "heart",
+            "hexagon",
+            "crescent",
+            "cross",
+            "oval"
+          ]
+        },
+        "teal": {
+          "type": "string",
+          "enum": [
+            "circle",
+            "square",
+            "triangle",
+            "diamond",
+            "star",
+            "heart",
+            "hexagon",
+            "crescent",
+            "cross",
+            "oval"
+          ]
+        },
+        "navy": {
+          "type": "string",
+          "enum": [
+            "circle",
+            "square",
+            "triangle",
+            "diamond",
+            "star",
+            "heart",
+            "hexagon",
+            "crescent",
+            "cross",
+            "oval"
+          ]
+        },
+        "lime": {
+          "type": "string",
+          "enum": [
+            "circle",
+            "square",
+            "triangle",
+            "diamond",
+            "star",
+            "heart",
+            "hexagon",
+            "crescent",
+            "cross",
+            "oval"
+          ]
+        },
+        "plum": {
+          "type": "string",
+          "enum": [
+            "circle",
+            "square",
+            "triangle",
+            "diamond",
+            "star",
+            "heart",
+            "hexagon",
+            "crescent",
+            "cross",
+            "oval"
+          ]
+        }
+      },
+      "required": [
+        "rose",
+        "amber",
+        "mint",
+        "sky",
+        "violet",
+        "orange",
+        "teal",
+        "navy",
+        "lime",
+        "plum"
+      ],
+      "additionalProperties": false
+    },
+    "objectLabels": {
+      "type": "object",
+      "properties": {
+        "apple": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "pear": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "leaf": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "ball": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "book": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "cup": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "boat": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "kite": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "flower": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "shell": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        }
+      },
+      "required": [
+        "apple",
+        "pear",
+        "leaf",
+        "ball",
+        "book",
+        "cup",
+        "boat",
+        "kite",
+        "flower",
+        "shell"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "revision",
+    "title",
+    "light",
+    "dark",
+    "colors",
+    "colorSymbols",
+    "objectLabels"
+  ],
+  "additionalProperties": false
+}

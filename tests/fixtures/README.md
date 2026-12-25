@@ -1,0 +1,3 @@
+# Cross-language fixtures
+
+All JSON/ZIP data synthetic, no real profile. 25 generator-<mode>-<tier>.json exact generated puzzle/proof vectors at seed 123456789; compare semantically (including order). player-empty.json, player-active-undo.json (cursor with redo suffix), player-solved.json (receipt and earned frame) valid complete state examples. invalid-history.json, invalid-unearned-frame.json, invalid-missing-receipt.json, invalid-traversal.goodsort, invalid-digest.goodsort deliberately malformed and must be rejected. Do not place negative fixtures in production resources. Use deterministic generator, preserve original bytes and Good Family GUID routing. Build with tools/build_fixtures.py after schema/content changes approved. 

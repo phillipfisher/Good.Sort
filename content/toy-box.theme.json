@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "toy-box",
+  "revision": 1,
+  "title": "Toy Box",
+  "light": {"surface":"#F6F2E9","panel":"#FFFFFF","ink":"#202B3C","muted":"#4D6070","outline":"#536779","accent":"#176D76","selection":"#204E96","success":"#216A45"},
+  "dark": {"surface":"#14202D","panel":"#243447","ink":"#F6F2E9","muted":"#C3CDD8","outline":"#A8BECF","accent":"#79DBCD","selection":"#B7D3FF","success":"#A2E7B8"},
+  "colors":{"rose":"#D33F66","amber":"#F3B529","mint":"#62BD8C","sky":"#53B2E4","violet":"#9D72DE","orange":"#F07735","teal":"#1A9997","navy":"#384D9B","lime":"#B5D34B","plum":"#994D91"},
+  "colorSymbols":{"rose":"circle","amber":"star","mint":"triangle","sky":"diamond","violet":"square","orange":"heart","teal":"hexagon","navy":"crescent","lime":"cross","plum":"oval"},
+  "objectLabels":{"apple":"Apple","pear":"Pear","leaf":"Leaf","ball":"Ball","book":"Book","cup":"Cup","boat":"Boat","kite":"Kite","flower":"Flower","shell":"Shell"}
+}

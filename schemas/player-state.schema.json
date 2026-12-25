@@ -1,0 +1,915 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://good-sort.invalid/schemas/player-state.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "profileId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "littleHands": {
+          "type": "boolean"
+        },
+        "symbols": {
+          "const": true
+        },
+        "haptics": {
+          "type": "boolean"
+        },
+        "reducedMotion": {
+          "type": "string",
+          "enum": [
+            "system",
+            "on"
+          ]
+        },
+        "appearance": {
+          "type": "string",
+          "enum": [
+            "system",
+            "light",
+            "dark"
+          ]
+        },
+        "dragEnabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "littleHands",
+        "symbols",
+        "haptics",
+        "reducedMotion",
+        "appearance",
+        "dragEnabled"
+      ],
+      "additionalProperties": false
+    },
+    "lastMode": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "color",
+            "shelf",
+            "shape",
+            "liquid",
+            "mixed"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sessions": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "puzzle": {
+                  "$ref": "puzzle.schema.json"
+                },
+                "attemptId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "base": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                        "maxLength": 100
+                      },
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                          "maxLength": 100
+                        },
+                        "minItems": 0,
+                        "maxItems": 80
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "items"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 2,
+                  "maxItems": 16
+                },
+                "baseMoves": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2147483647
+                },
+                "history": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "move.schema.json"
+                  },
+                  "minItems": 0,
+                  "maxItems": 100
+                },
+                "cursor": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "hintsUsed": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2147483647
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "active",
+                    "solved"
+                  ]
+                }
+              },
+              "required": [
+                "puzzle",
+                "attemptId",
+                "base",
+                "baseMoves",
+                "history",
+                "cursor",
+                "hintsUsed",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "shelf": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "puzzle": {
+                  "$ref": "puzzle.schema.json"
+                },
+                "attemptId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "base": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                        "maxLength": 100
+                      },
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                          "maxLength": 100
+                        },
+                        "minItems": 0,
+                        "maxItems": 80
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "items"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 2,
+                  "maxItems": 16
+                },
+                "baseMoves": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2147483647
+                },
+                "history": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "move.schema.json"
+                  },
+                  "minItems": 0,
+                  "maxItems": 100
+                },
+                "cursor": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "hintsUsed": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2147483647
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "active",
+                    "solved"
+                  ]
+                }
+              },
+              "required": [
+                "puzzle",
+                "attemptId",
+                "base",
+                "baseMoves",
+                "history",
+                "cursor",
+                "hintsUsed",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "shape": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "puzzle": {
+                  "$ref": "puzzle.schema.json"
+                },
+                "attemptId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "base": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                        "maxLength": 100
+                      },
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                          "maxLength": 100
+                        },
+                        "minItems": 0,
+                        "maxItems": 80
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "items"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 2,
+                  "maxItems": 16
+                },
+                "baseMoves": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2147483647
+                },
+                "history": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "move.schema.json"
+                  },
+                  "minItems": 0,
+                  "maxItems": 100
+                },
+                "cursor": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "hintsUsed": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2147483647
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "active",
+                    "solved"
+                  ]
+                }
+              },
+              "required": [
+                "puzzle",
+                "attemptId",
+                "base",
+                "baseMoves",
+                "history",
+                "cursor",
+                "hintsUsed",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "liquid": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "puzzle": {
+                  "$ref": "puzzle.schema.json"
+                },
+                "attemptId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "base": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                        "maxLength": 100
+                      },
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                          "maxLength": 100
+                        },
+                        "minItems": 0,
+                        "maxItems": 80
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "items"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 2,
+                  "maxItems": 16
+                },
+                "baseMoves": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2147483647
+                },
+                "history": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "move.schema.json"
+                  },
+                  "minItems": 0,
+                  "maxItems": 100
+                },
+                "cursor": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "hintsUsed": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2147483647
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "active",
+                    "solved"
+                  ]
+                }
+              },
+              "required": [
+                "puzzle",
+                "attemptId",
+                "base",
+                "baseMoves",
+                "history",
+                "cursor",
+                "hintsUsed",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mixed": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "puzzle": {
+                  "$ref": "puzzle.schema.json"
+                },
+                "attemptId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "base": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                        "maxLength": 100
+                      },
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                          "maxLength": 100
+                        },
+                        "minItems": 0,
+                        "maxItems": 80
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "items"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 2,
+                  "maxItems": 16
+                },
+                "baseMoves": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2147483647
+                },
+                "history": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "move.schema.json"
+                  },
+                  "minItems": 0,
+                  "maxItems": 100
+                },
+                "cursor": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "hintsUsed": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2147483647
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "active",
+                    "solved"
+                  ]
+                }
+              },
+              "required": [
+                "puzzle",
+                "attemptId",
+                "base",
+                "baseMoves",
+                "history",
+                "cursor",
+                "hintsUsed",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "color",
+        "shelf",
+        "shape",
+        "liquid",
+        "mixed"
+      ],
+      "additionalProperties": false
+    },
+    "progress": {
+      "type": "object",
+      "properties": {
+        "authored": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                "maxLength": 100
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "color",
+                  "shelf",
+                  "shape",
+                  "liquid",
+                  "mixed"
+                ]
+              },
+              "difficulty": {
+                "type": "string",
+                "enum": [
+                  "beginner",
+                  "easy",
+                  "medium",
+                  "hard",
+                  "expert"
+                ]
+              },
+              "bestMoves": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "completedUtc": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "id",
+              "revision",
+              "mode",
+              "difficulty",
+              "bestMoves",
+              "completedUtc"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "generatedCompleted": {
+          "type": "object",
+          "properties": {
+            "color": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "shelf": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "shape": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "liquid": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "mixed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "color",
+            "shelf",
+            "shape",
+            "liquid",
+            "mixed"
+          ],
+          "additionalProperties": false
+        },
+        "nextSeed": {
+          "type": "object",
+          "properties": {
+            "color": {
+              "type": "object",
+              "properties": {
+                "beginner": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                },
+                "easy": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                },
+                "medium": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                },
+                "hard": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                },
+                "expert": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                }
+              },
+              "required": [
+                "beginner",
+                "easy",
+                "medium",
+                "hard",
+                "expert"
+              ],
+              "additionalProperties": false
+            },
+            "shelf": {
+              "type": "object",
+              "properties": {
+                "beginner": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                },
+                "easy": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                },
+                "medium": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                },
+                "hard": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                },
+                "expert": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                }
+              },
+              "required": [
+                "beginner",
+                "easy",
+                "medium",
+                "hard",
+                "expert"
+              ],
+              "additionalProperties": false
+            },
+            "shape": {
+              "type": "object",
+              "properties": {
+                "beginner": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                },
+                "easy": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                },
+                "medium": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                },
+                "hard": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                },
+                "expert": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                }
+              },
+              "required": [
+                "beginner",
+                "easy",
+                "medium",
+                "hard",
+                "expert"
+              ],
+              "additionalProperties": false
+            },
+            "liquid": {
+              "type": "object",
+              "properties": {
+                "beginner": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                },
+                "easy": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                },
+                "medium": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                },
+                "hard": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                },
+                "expert": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                }
+              },
+              "required": [
+                "beginner",
+                "easy",
+                "medium",
+                "hard",
+                "expert"
+              ],
+              "additionalProperties": false
+            },
+            "mixed": {
+              "type": "object",
+              "properties": {
+                "beginner": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                },
+                "easy": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                },
+                "medium": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                },
+                "hard": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                },
+                "expert": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                }
+              },
+              "required": [
+                "beginner",
+                "easy",
+                "medium",
+                "hard",
+                "expert"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "color",
+            "shelf",
+            "shape",
+            "liquid",
+            "mixed"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "authored",
+        "generatedCompleted",
+        "nextSeed"
+      ],
+      "additionalProperties": false
+    },
+    "frames": {
+      "type": "object",
+      "properties": {
+        "earned": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "first-sort",
+              "curious-sorter",
+              "tidy-trails"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "equipped": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "first-sort",
+                "curious-sorter",
+                "tidy-trails"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "announced": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "first-sort",
+              "curious-sorter",
+              "tidy-trails"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 3,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "earned",
+        "equipped",
+        "announced"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "profileId",
+    "revision",
+    "settings",
+    "lastMode",
+    "sessions",
+    "progress",
+    "frames"
+  ],
+  "additionalProperties": false
+}

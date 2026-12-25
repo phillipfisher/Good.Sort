@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://good-sort.invalid/schemas/sprites.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "sprites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "apple",
+              "pear",
+              "leaf",
+              "ball",
+              "book",
+              "cup",
+              "boat",
+              "kite",
+              "flower",
+              "shell"
+            ]
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+[.]png$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 524288
+          }
+        },
+        "required": [
+          "id",
+          "file",
+          "sha256",
+          "bytes"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 10,
+      "maxItems": 10
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "sprites"
+  ],
+  "additionalProperties": false
+}
